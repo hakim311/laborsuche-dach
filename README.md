@@ -114,14 +114,23 @@ Die Daten sind geprüft, aber nicht perfekt. Diese Übersicht zeigt, worauf man 
 
 ## Auf weitere Regionen skalieren
 
-`scripts/scrape_direktlabor.py` liest die Standortliste eines bundesweiten Labornetzwerks, vergleicht sie mit dem Bestand, geokodiert neue Standorte und meldet geänderte oder entfallene. Vorschläge landen in `data/candidates.json`. Mit `--apply`, wie in der täglichen Prüfung, werden sie direkt übernommen.
+Wie kommen weitere Anbieter dazu, ohne alles von Hand zu suchen? Das hängt von der Art des Anbieters ab.
+
+**Blutlabore: weitgehend automatisch.** Labornetzwerke veröffentlichen eine Liste aller Standorte. Ein Skript liest die Liste von Mein Direktlabor und geht so vor:
+
+1. Es vergleicht die Liste mit den vorhandenen Daten.
+2. Es findet neue, geänderte und geschlossene Labore.
+3. Es bestimmt für neue Adressen den Punkt auf der Karte.
+4. Es speichert neue Labore als Vorschläge in `data/candidates.json`. Die tägliche Prüfung übernimmt die Änderungen direkt (`--apply`).
+
+Für ein weiteres Netzwerk muss nur der Teil neu geschrieben werden, der dessen Website liest (`parse`). Der übrige Ablauf bleibt gleich.
+
+**DEXA: weitgehend von Hand.** Es gibt keine zentrale Liste, und viele Websites meinen mit DEXA nur die Knochendichte. Deshalb muss ein Mensch jeden Anbieter prüfen.
 
 ```
-python scripts/scrape_direktlabor.py
-python scripts/recheck.py               # sind alle Quellen noch gültig?
+python scripts/scrape_direktlabor.py    # neue, geänderte und geschlossene Labore finden
+python scripts/recheck.py               # prüfen, ob alle Quellen noch gültig sind
 ```
-
-Für ein weiteres Netzwerk braucht es eine neue `parse`-Funktion, der übrige Ablauf bleibt gleich. Für DEXA eignet sich der Ansatz weniger: Dort gibt es keine zentralen Listen, und die Unterscheidung zur Knochendichte braucht einen prüfenden Blick.
 
 ## Entscheidungen
 
