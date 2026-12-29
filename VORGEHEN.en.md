@@ -42,9 +42,9 @@ At least one region was required. The list covers Germany, Austria and Switzerla
 
 ## 5. The role of AI
 
-Claude did the research, code and documentation according to my instructions. I tested the application locally, published the project and questioned unclear points. The scraper runs every day on GitHub against the real website (38 locations on 29 December 2026).
+Claude did the research, code and documentation according to my instructions. I decided what the application should do, for example the search for the nearest provider, today's opening hours, the option to report errors and the daily check. I also chose OpenStreetMap over Google Maps, tested the application locally, published the project and questioned unclear points.
 
-AI results can be wrong. That is why every entry has a source and a check date, and scripts check the data automatically.
+AI results can be wrong. That is why every entry has a source and a check date. Scripts check the format and the sources every day, but they do not replace a person's judgement.
 
 ## 6. Open questions for you
 
