@@ -96,17 +96,21 @@ Ein GitHub-Workflow (`.github/workflows/daily-check.yml`) ruft jeden Morgen alle
 | --- | --- |
 | Neuer, geänderter oder entfallener Standort bei Mein Direktlabor | Wird übernommen, denn die offizielle Liste ist der Beleg. Fehlen mehr als drei auf einmal, ändert das Skript nichts. |
 | Quelle eines Anbieters 14 Tage lang nicht bestätigt | Die App blendet ihn aus. Er bleibt in den Daten und erscheint wieder, sobald die Quelle bestätigt ist. |
-| Neuer DEXA-Anbieter oder anderes Labor | Nichts. Hier muss ein Mensch prüfen, ob die Leistung wirklich passt. |
+| Neuer DEXA-Anbieter oder anderes Labor | Nichts. Hier muss ein Mensch prüfen, ob die Leistung wirklich passt. Ein Programm findet nur Wörter: Die Uniklinik Köln nennt Körperzusammensetzung zum Beispiel nur als Funktion des Geräts. |
 
 Auffällige Quellen stehen im Protokoll des Laufs. Die 14 Tage geben Zeit zum Nachsehen, denn manche Websites sperren automatische Abrufe oder sind kurz nicht erreichbar.
 
 ### Grenzen
 
-- Die Liste ist nicht vollständig. Lücken gibt es vor allem bei Blutlaboren in Österreich außerhalb Wiens und in der West- und Südschweiz.
-- Geprüft wurden Websites, es wurde nicht angerufen.
-- Die 54 Blutlabore aus den beiden Netzwerken wurden über deren Standortliste belegt, nicht einzeln geprüft. In den Daten sind sie markiert (`method: "network_list"`).
-- Öffnungszeiten sind für 29 der 107 Anbieter hinterlegt. Die übrigen veröffentlichen keine auf den geprüften Seiten oder wurden noch nicht geprüft, die App verweist dann auf die Website.
-- Bei vier DEXA-Anbietern fehlen Angaben zu Selbstzahlern. Sie stehen auf `unclear`.
+Die Daten sind geprüft, aber nicht perfekt. Diese Übersicht zeigt, worauf man sich verlassen kann und wo man genauer hinsehen sollte.
+
+| Grenze | Warum das so ist | Umgang damit |
+| --- | --- | --- |
+| Die Liste ist nicht vollständig. Es fehlen vor allem Blutlabore in Österreich außerhalb Wiens und in der West- und Südschweiz. | Wenige geprüfte Einträge sind nützlicher als viele ungeprüfte. | Die Lücken sind bekannt und der nächste Schritt. |
+| Einzelne Angaben können falsch oder veraltet sein, vor allem Preise und Öffnungszeiten. | Geprüft wurden Websites, es wurde nicht angerufen. | Jeder Eintrag nennt seine Quelle, und die App rät, vorher anzurufen. |
+| 54 Blutlabore wurden nicht einzeln geprüft. | Sie gehören zu zwei Netzwerken und sind über deren offizielle Standortliste belegt. | In den Daten sind sie markiert (`method: "network_list"`). |
+| Öffnungszeiten gibt es nur für 29 der 107 Anbieter. | Die übrigen veröffentlichen keine auf den geprüften Seiten oder wurden noch nicht geprüft. | Die App verweist auf die Website, statt Zeiten zu raten. |
+| Bei vier DEXA-Anbietern ist unklar, ob man selbst zahlen kann. | Die Website sagt dazu nichts. | Sie stehen auf `unclear`, die App zeigt "bitte erfragen". |
 
 ## Auf weitere Regionen skalieren
 
@@ -188,8 +192,9 @@ Ein Anbieter:
 
 1. Alle DEXA-Praxen anrufen und nach Body Composition, nötiger Indikation und Selbstzahler-Preis fragen.
 2. Die regionalen Lücken schließen (siehe Grenzen).
-3. "Fehler melden" auf eine E-Mail-Adresse des Unternehmens umstellen (`REPORT_EMAIL` in `app.js`). Bisher öffnet der Link ein GitHub-Issue, dafür brauchen Kunden ein Konto.
-4. Für den Produktivbetrieb einen Kachel-Anbieter mit Vertrag oder Google Maps nutzen, da die OSM-Server nur für geringe Last gedacht sind. Was Google Maps voraussetzt, steht in [VORGEHEN.md](VORGEHEN.md#6-offene-fragen-an-euch).
+3. Neue Anbieter von einer KI vorschlagen lassen: Sie liest die Website und begründet, ob die Leistung passt. Ein Mensch gibt jeden Vorschlag frei, bevor er auf die Karte kommt.
+4. "Fehler melden" auf eine E-Mail-Adresse des Unternehmens umstellen (`REPORT_EMAIL` in `app.js`). Bisher öffnet der Link ein GitHub-Issue, dafür brauchen Kunden ein Konto.
+5. Für den Produktivbetrieb einen Kachel-Anbieter mit Vertrag oder Google Maps nutzen, da die OSM-Server nur für geringe Last gedacht sind. Was Google Maps voraussetzt, steht in [VORGEHEN.md](VORGEHEN.md#6-offene-fragen-an-euch).
 
 ## Projektstruktur
 
