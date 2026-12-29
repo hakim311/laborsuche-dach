@@ -36,15 +36,13 @@ At least one region was required. The list covers Germany, Austria and Switzerla
 | Problem | How it was handled |
 | --- | --- |
 | According to the German Commission on Radiological Protection, DEXA without a medical reason is not permitted in Germany | Notice in the app and a separate field `indicationRequired` |
-| No DEXA provider with body composition could be confirmed in Munich | Region expanded instead of loosening the criteria |
+| No DEXA provider with body composition could be confirmed in Munich | The rules stayed strict, so the map shows none there |
 | A search result advertised a blood test that the live page no longer showed | Not included |
-| The address search found the wrong square for a lab in Vienna | Result compared with the request and corrected |
-| A later check found a price at FitExpert that was missing in the data, and a source link that was not specific enough for a practice in Cologne | Both corrected |
-| The map stayed empty when `index.html` was opened directly | Added a clear message with the correct link |
+| The address search found the wrong square for a lab in Vienna | Result compared with the address and corrected |
 
 ## 5. The role of AI
 
-Claude did the research, code and documentation according to my instructions. I tested the application locally, ran the scraper against the real website (38 locations, no differences), published the project and questioned unclear points.
+Claude did the research, code and documentation according to my instructions. I tested the application locally, published the project and questioned unclear points. The scraper runs every day on GitHub against the real website (38 locations on 29 December 2026).
 
 AI results can be wrong. That is why every entry has a source and a check date, and scripts check the data automatically.
 
