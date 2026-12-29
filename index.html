@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Laborsuche DACH</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="vendor/MarkerCluster.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside>
+  <header>
+    <h1>Laborsuche</h1>
+    <p>Geprüfte Anbieter für DEXA Body Composition und Bluttests in Deutschland, Österreich und der Schweiz.</p>
+  </header>
+
+  <form id="filters" role="search">
+    <label class="search">
+      <span>Name, Ort oder PLZ</span>
+      <input id="query" type="search" placeholder="z. B. München oder 90402" autocomplete="off">
+    </label>
+    <fieldset>
+      <legend>Untersuchung</legend>
+      <div class="segments" id="categories">
+        <label><input type="radio" name="category" value="all" checked><span>Alle</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Land</legend>
+      <div class="segments">
+        <label><input type="radio" name="country" value="all" checked><span>Alle</span></label>
+        <label><input type="radio" name="country" value="DE"><span>DE</span></label>
+        <label><input type="radio" name="country" value="AT"><span>AT</span></label>
+        <label><input type="radio" name="country" value="CH"><span>CH</span></label>
+      </div>
+    </fieldset>
+    <label class="check"><input id="confirmed" type="checkbox"> Nur bestätigte Selbstzahler-Angebote</label>
+    <label class="check"><input id="priced" type="checkbox"> Nur mit veröffentlichtem Preis</label>
+    <button id="locate" type="button">Nach Entfernung sortieren</button>
+    <p id="locate-status" role="status"></p>
+  </form>
+
+  <p id="notice" hidden></p>
+  <p id="count" role="status"></p>
+  <ul id="results"></ul>
+</aside>
+<main id="map" aria-label="Karte der Anbieter"></main>
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/leaflet.markercluster.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

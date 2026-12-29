@@ -1,0 +1,64 @@
+:root {
+  --ink: #17252b; --muted: #55666d; --line: #d5dee0; --paper: #fff; --wash: #eef3f3;
+  --accent: #14637a; --ok: #1f6b46; --warn: #875200;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; height: 100vh; height: 100dvh; display: grid; grid-template-columns: 400px 1fr;
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--paper);
+}
+aside { overflow-y: auto; border-right: 1px solid var(--line); }
+header, form, #count { padding: 0 20px; }
+header { padding-top: 20px; }
+h1 { margin: 0; font-size: 26px; letter-spacing: -.02em; }
+header p { margin: 4px 0 18px; color: var(--muted); }
+form { display: grid; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.search span, legend { display: block; font-weight: 600; font-size: 13px; margin-bottom: 5px; padding: 0; }
+.search input { width: 100%; padding: 10px 12px; font: inherit; color: inherit; background: var(--paper); border: 1px solid #93a3a8; border-radius: 6px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.segments { display: flex; flex-wrap: wrap; background: var(--wash); border-radius: 6px; padding: 3px; }
+.segments label { flex: 1 0 auto; }
+.segments input { position: absolute; opacity: 0; }
+.segments span { display: block; text-align: center; padding: 7px; border-radius: 4px; cursor: pointer; }
+.segments input:checked + span { background: var(--paper); font-weight: 600; box-shadow: 0 1px 3px #17252b33; }
+.segments input:focus-visible + span, button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #14637a88; outline-offset: 1px; }
+.dot { display: inline-block; width: 10px; height: 10px; margin-right: 6px; }
+.square { border-radius: 2px; } .circle { border-radius: 50%; } .diamond { border-radius: 2px; transform: rotate(45deg) scale(.85); }
+.check { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.check input { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); }
+button { font: inherit; color: inherit; cursor: pointer; }
+#locate { padding: 9px 12px; background: var(--paper); border: 1px solid #93a3a8; border-radius: 6px; font-weight: 600; }
+#locate:hover { background: var(--wash); }
+#locate-status { margin: 0; font-size: 13px; color: var(--muted); }
+#locate-status:empty { display: none; }
+#notice { margin: 14px 20px 0; padding: 10px 12px; background: #fdf3e3; border-radius: 6px; font-size: 13px; }
+#count { margin: 14px 0 6px; font-size: 13px; color: var(--muted); }
+#results { list-style: none; margin: 0; padding: 0 0 20px; }
+#results button { display: block; width: 100%; text-align: left; padding: 12px 20px; background: none; border: 0; border-bottom: 1px solid var(--line); }
+#results button:hover, #results button[aria-current=true] { background: var(--wash); }
+#results strong, #results small { display: block; }
+#results small { font-size: 13px; color: var(--muted); }
+.row { display: flex; justify-content: space-between; gap: 12px; }
+.row small { white-space: nowrap; }
+.yes { color: var(--ok); } .unclear { color: var(--warn); }
+#results small.yes { color: var(--ok); } #results small.unclear { color: var(--warn); }
+
+#map { min-height: 0; background: #dfe8ea; z-index: 0; }
+.mark { display: block; width: 20px; height: 20px; border: 2px solid #fff; box-shadow: 0 1px 4px #0007; }
+.cluster div { width: 38px; height: 38px; padding: 5px; border-radius: 50%; box-shadow: 0 0 0 2px #fff, 0 1px 5px 2px #0006; }
+.cluster span { display: grid; place-items: center; height: 100%; background: #fff; color: var(--ink); border-radius: 50%; font: 700 13px system-ui, sans-serif; }
+.city { background: none; border: 0; box-shadow: none; color: #3d5057; font-weight: 600; padding: 0; }
+.city::before { display: none; }
+.leaflet-popup-content { font: 14px/1.45 system-ui, sans-serif; margin: 14px 16px; min-width: 230px; }
+.leaflet-popup-content h2 { font-size: 16px; line-height: 1.25; margin: 0 14px 6px 0; }
+.leaflet-popup-content p { margin: 6px 0; }
+.leaflet-popup-content ul { list-style: none; margin: 6px 0; padding: 0; }
+.leaflet-popup-content li { display: flex; justify-content: space-between; gap: 16px; }
+.leaflet-container .leaflet-popup-content a { color: var(--accent); }
+.source { font-size: 12px; color: var(--muted); }
+
+@media (max-width: 760px) {
+  body { display: flex; flex-direction: column; height: auto; }
+  #map { order: -1; height: 48vh; flex: none; }
+  aside { overflow: visible; border: 0; }
+}
