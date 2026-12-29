@@ -13,6 +13,14 @@ Ich gehe davon aus, dass die Kunden meist gesund sind und ohne Arzttermin kommen
 | DEXA | Muss Körperfett und Muskelmasse messen, nicht nur Knochendichte |
 | Bluttest | Selbst zahlen, ohne Überweisung |
 
+Daraus folgte, was die App über die Aufgabe hinaus können sollte:
+
+| Frage der Kunden | Antwort der App |
+| --- | --- |
+| Welcher Anbieter ist für mich am nächsten? | Suche nach Adresse oder Standort, sortiert nach Entfernung |
+| Kann ich heute hingehen? | Heutige Öffnungszeiten, soweit der Anbieter sie veröffentlicht |
+| Was mache ich, wenn eine Angabe nicht stimmt? | "Fehler melden" bei jedem Anbieter, denn geprüfte Daten veralten |
+
 ## 2. Klein anfangen, dann erweitern
 
 Verlangt war mindestens eine Region. Der Start war Bayern, ergänzt um Tirol, mit 18 Anbietern. Erst als der Ablauf stand, kam der restliche DACH-Raum dazu, mit denselben Regeln für jeden Eintrag.

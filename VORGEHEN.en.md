@@ -13,6 +13,14 @@ I assume that most clients are healthy and come without a doctor's appointment. 
 | DEXA | Must measure body fat and muscle mass, not only bone density |
 | Blood test | Self-pay, without a referral |
 
+This led to what the app should do beyond the task:
+
+| Client's question | The app's answer |
+| --- | --- |
+| Which provider is nearest to me? | Search by address or location, sorted by distance |
+| Can I go there today? | Today's opening hours, where the provider publishes them |
+| What do I do if something is wrong? | "Fehler melden" (report an error) for every provider, because checked data goes out of date |
+
 ## 2. Start small, then expand
 
 At least one region was required. The start was Bavaria plus Tyrol, with 18 providers. Only when the process worked was the rest of Germany, Austria and Switzerland added, with the same rules for every entry.

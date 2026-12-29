@@ -16,6 +16,15 @@ Interaktive Karte, auf der Coaching-Kunden Anbieter für zwei Untersuchungen fin
 | DEXA Body Composition | 3 | 11 | 4 | 18 |
 | Bluttest für Selbstzahler | 47 | 19 | 23 | 89 |
 
+## Was die App kann
+
+- **Nächsten Anbieter finden:** Adresse, PLZ oder Gerätestandort angeben. Die Liste sortiert nach Luftlinie, auf Wunsch mit Umkreis.
+- **Filtern:** nach Untersuchung, Land, Selbstzahler-Angebot, veröffentlichtem Preis und "Jetzt geöffnet".
+- **Details je Anbieter:** Leistungen, Preis, Kontakt, heutige Öffnungszeiten, Route in Google Maps, Quelle und Prüfdatum.
+- **Fehler melden:** Daten veralten. Über den Link im Detailfenster können Kunden einen falschen Eintrag melden, der Name des Anbieters ist schon eingetragen.
+- **Anleitung:** erscheint beim ersten Besuch und bleibt über "So funktioniert's" erreichbar.
+- **Desktop und Handy:** Auf kleinen Bildschirmen steht die Karte über der Liste.
+
 ## Lokal starten
 
 Mit Python, ohne Installation:
@@ -46,7 +55,7 @@ python -m unittest discover -s tests
 2. **Beim Anbieter prüfen:** Aufgenommen wird nur, wessen eigene Website die Leistung beschreibt, bei Netzwerken deren offizielle Standortliste.
 3. **Body Composition von Knochendichte trennen:** Die Seite muss Körperfett oder Körperzusammensetzung per DEXA als Leistung nennen. Reine Knochendichte, BIA-Waagen, 3D-Scanner und bloße Gerätefunktionen reichen nicht.
 4. **Geokodieren:** über Nominatim (`scripts/geocode.py`). Fünf Adressen ließen sich nur auf die Straße oder den Platz genau finden und sind so markiert (`precision: "street"`).
-5. **Automatisch prüfen:** `scripts/validate.py` prüft Schema, PLZ, Koordinaten, Dubletten und die Regel "kein DEXA ohne Body Composition".
+5. **Automatisch prüfen:** `scripts/validate.py` prüft Schema, PLZ, Koordinaten, Dubletten, Öffnungszeiten und die Regel "kein DEXA ohne Body Composition".
 
 13 geprüfte und verworfene Kandidaten stehen mit Begründung in `data/excluded.json`.
 
@@ -54,9 +63,18 @@ Recherche und Code sind mit KI (Claude) entstanden. Mehr dazu in [VORGEHEN.md](V
 
 ### Was dabei herauskam
 
-- **DEXA ohne medizinischen Grund ist in Deutschland laut Strahlenschutzkommission nicht zulässig** ([Stellungnahme 2015](https://ssk.de/publikationen/2015/dxa)). Die Schweizer Fachkommission sieht für Lifestyle-Messungen ebenfalls keine Rechtfertigung ([Stellungnahme 2025](https://www.bag.admin.ch/dam/de/sd-web/phmZxeMtZAJ6/2025-08-12_Stellungnahme%20DEXA-Lifestyle%20Anwendungen.pdf)). Das betrifft das Angebot für Coaching-Kunden direkt. Die App zeigt deshalb einen Hinweis.
+- **DEXA ohne medizinischen Grund ist in Deutschland laut Strahlenschutzkommission nicht zulässig** ([Stellungnahme 2015](https://ssk.de/publikationen/2015/dxa)). Die Schweizer Fachkommission sieht für Lifestyle-Messungen ebenfalls keine Rechtfertigung ([Stellungnahme 2025](https://www.bag.admin.ch/dam/de/sd-web/phmZxeMtZAJ6/2025-08-12_Stellungnahme%20DEXA-Lifestyle%20Anwendungen.pdf)), nennt aber Ausnahmen, etwa bei Adipositas oder im Leistungssport. Das betrifft das Angebot für Coaching-Kunden direkt. Die App zeigt deshalb einen Hinweis.
 - Das dürfte die Verteilung erklären: 11 der 18 DEXA-Anbieter liegen in Österreich, nur 3 in Deutschland.
 - Suchtreffer sind nicht verlässlich: Ein Münchner Blutabnahme-Angebot war auf der Live-Seite nicht mehr zu finden.
+
+### Tägliche Prüfung
+
+Ein GitHub-Workflow (`.github/workflows/daily-check.yml`) ruft jeden Morgen alle Quellen ab, ohne eigenen Server. Er lässt sich auch von Hand starten: Reiter **Actions**, **Tägliche Prüfung**, **Run workflow**. Das Ergebnis steht in `data/checks.json` und erscheint in der App.
+
+- **Geprüft am:** Datum der inhaltlichen Prüfung. Der Workflow ändert es nicht.
+- **Quelle automatisch bestätigt am:** Die Seite ist erreichbar und nennt die Leistung noch, bei Netzwerken auch die PLZ des Standorts. Preise und Öffnungszeiten werden dabei nicht geprüft.
+
+Auffällige Quellen stehen im Protokoll des Laufs. Sie behalten ihr letztes Datum, bis ein Mensch nachsieht, denn manche Websites sperren automatische Abrufe.
 
 ### Grenzen
 
@@ -64,6 +82,7 @@ Recherche und Code sind mit KI (Claude) entstanden. Mehr dazu in [VORGEHEN.md](V
 - Eine Stichprobe in fünf Städten fand keine neuen DEXA-Anbieter, beweist aber keine Vollständigkeit ([Details](VORGEHEN.md#stichprobe-wurde-etwas-übersehen)).
 - Geprüft wurden Websites, es wurde nicht angerufen.
 - 38 Blutlabore sind über die Standortliste von Mein Direktlabor belegt, 16 Schweizer Entnahmestellen über die von Vitalcheck (`method: "network_list"`).
+- Öffnungszeiten sind für 29 der 107 Anbieter hinterlegt. Die übrigen veröffentlichen keine auf den geprüften Seiten oder wurden noch nicht geprüft, die App verweist dann auf die Website.
 - Bei vier DEXA-Anbietern fehlen Angaben zu Selbstzahlern. Sie stehen auf `unclear`.
 
 ## Auf weitere Regionen skalieren
@@ -86,6 +105,7 @@ Für ein weiteres Netzwerk braucht es eine neue `parse`-Funktion, der übrige Ab
 | JSON-Datei statt Datenbank | Bei gut 100 Einträgen reicht das. Änderungen sind in Git nachvollziehbar. |
 | Filter im Browser | Alle Daten passen in einen Abruf, Filter reagieren sofort. |
 | `unclear` statt Ja oder Nein | Fehlende Angaben werden sichtbar statt geraten. |
+| Adresssuche über Nominatim, nur beim Absenden | Frei und ohne Schlüssel. Die eingegebene Adresse geht dabei an OpenStreetMap, der Gerätestandort bleibt im Browser. |
 | Farbe und Form je Kategorie | Auch ohne Farbsehen unterscheidbar. |
 | Pins gruppieren | In Wien und Zürich liegen viele Anbieter eng beieinander. Der Ring zeigt den Anteil je Kategorie. |
 
@@ -120,7 +140,7 @@ Ein Anbieter:
 }
 ```
 
-### Entscheidungen
+### Grundsätze
 
 - **Unbekannt ist nicht Nein.** `selfPay` kennt `unclear`, `withoutReferral` kennt `null`. So wird nichts geraten.
 - **Jeder Eintrag ist belegt.** `verification` nennt Quelle, Datum und Methode. `network_list` heißt: über die Standortliste eines Netzwerks belegt.
@@ -130,7 +150,7 @@ Ein Anbieter:
 ### Erweitern
 
 - **Neue Kategorie:** je einen Eintrag in `categories` und `services` ergänzen. Filter, Farbe, Form und Hinweis übernimmt die App ohne Codeänderung.
-- **Neues Feld:** zuerst unter `extensions` ablegen. Bewährt es sich, kommt es als optionales Feld ins Schema und `schemaVersion` steigt auf 1.1.
+- **Neues Feld:** zuerst unter `extensions` ablegen. So sind die Öffnungszeiten gespeichert (`extensions.openingHours`, mit eigener Quelle). Bewährt es sich, kommt es als optionales Feld ins Schema und `schemaVersion` steigt auf 1.1.
 - **Brechende Änderung:** `schemaVersion` 2.0 und ein neuer API-Pfad `/v2`.
 
 ### API
@@ -145,10 +165,8 @@ Ein Anbieter:
 
 1. Alle DEXA-Praxen anrufen und nach Body Composition, nötiger Indikation und Selbstzahler-Preis fragen.
 2. Die regionalen Lücken schließen (siehe Grenzen).
-3. `recheck.py` monatlich automatisch laufen lassen.
-4. Kunden veraltete Einträge direkt auf der Karte melden lassen.
-5. PLZ-Suche mit Umkreis, unabhängig vom eigenen Standort.
-6. Für den Produktivbetrieb einen Kachel-Anbieter mit Vertrag oder Google Maps nutzen, da die OSM-Server nur für geringe Last gedacht sind. Was Google Maps voraussetzt, steht in [VORGEHEN.md](VORGEHEN.md#6-offene-fragen-an-euch).
+3. "Fehler melden" auf eine E-Mail-Adresse des Unternehmens umstellen (`REPORT_EMAIL` in `app.js`). Bisher öffnet der Link ein GitHub-Issue, dafür brauchen Kunden ein Konto.
+4. Für den Produktivbetrieb einen Kachel-Anbieter mit Vertrag oder Google Maps nutzen, da die OSM-Server nur für geringe Last gedacht sind. Was Google Maps voraussetzt, steht in [VORGEHEN.md](VORGEHEN.md#6-offene-fragen-an-euch).
 
 ## Projektstruktur
 
@@ -156,6 +174,7 @@ Ein Anbieter:
 index.html, styles.css, app.js   Karte
 VORGEHEN.md                      Überlegungen, Probleme, Rolle der KI
 README.en.md, VORGEHEN.en.md     Englische Fassungen
+.github/workflows/               tägliche Prüfung der Quellen
 data/                            Anbieter, verworfene Kandidaten, Ländergrenzen
 schema/                          JSON-Schema und API-Entwurf
 scripts/                         Scraper, Geokodierung, Validierung, Quellenprüfung

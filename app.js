@@ -1,3 +1,7 @@
+// Empfänger für "Fehler melden". Leer: Meldung als Issue im GitHub-Projekt (braucht ein GitHub-Konto)
+const REPORT_EMAIL = "";
+const REPORT_ISSUES = "https://github.com/hakim311/laborsuche-dach/issues/new";
+
 const SELF_PAY = {
   yes: "Selbstzahler möglich",
   no: "Keine Selbstzahler",
@@ -6,8 +10,13 @@ const SELF_PAY = {
 
 const REFERRAL = { true: ", ohne Überweisung", false: ", mit Überweisung" };
 
+const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+const DAY_LABELS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+// Tage, an denen in allen drei Ländern oft andere Zeiten gelten (Monat-Tag)
+const SPECIAL_DAYS = ["01-01", "12-24", "12-25", "12-26", "12-31"];
+
 const $ = (selector) => document.querySelector(selector);
-const state = { providers: [], categories: [], services: new Map(), markers: new Map(), position: null };
+const state = { providers: [], categories: [], services: new Map(), markers: new Map(), position: null, checks: {} };
 
 const escapeHtml = (text) =>
   String(text).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -44,23 +53,73 @@ const cluster = L.markerClusterGroup({
   iconCreateFunction: clusterIcon,
 }).addTo(map);
 
+// "08:00-13:00" -> "8:00–13:00"
+const formatRanges = (ranges) =>
+  ranges.length ? ranges.map((r) => r.replace(/(^|-)0/g, "$1").replace("-", "–")).join(", ") : "geschlossen";
+
+// Heutige Zeiten eines Anbieters. null = keine geprüften Öffnungszeiten vorhanden
+function openingToday(p, now = new Date()) {
+  const hours = p.extensions?.openingHours;
+  if (!hours) return null;
+  // Alle Anbieter liegen in derselben Zeitzone, das Gerät des Nutzers vielleicht nicht
+  const part = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Berlin", weekday: "short", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit",
+  }).formatToParts(now).map((x) => [x.type, x.value]));
+  if (SPECIAL_DAYS.includes(`${part.month}-${part.day}`)) {
+    return { open: false, text: "Heute evtl. geänderte Öffnungszeiten, bitte anrufen" };
+  }
+  const ranges = hours[part.weekday.toLowerCase()];
+  const time = `${part.hour}:${part.minute}`;
+  const open = ranges.some((r) => r.slice(0, 5) <= time && time < r.slice(6));
+  if (!ranges.length) return { open, text: "Heute geschlossen" };
+  return { open, text: `Heute ${formatRanges(ranges)} Uhr, ${open ? "jetzt geöffnet" : "jetzt geschlossen"}` };
+}
+
+const formatDate = (day) => new Date(day).toLocaleDateString("de-DE", { timeZone: "UTC" });
+
+function hoursHtml(p) {
+  const today = openingToday(p);
+  if (!today) return `<p><a href="${escapeHtml(p.contact.website)}" target="_blank" rel="noopener">Öffnungszeiten auf der Website ansehen</a></p>`;
+  const { source, ...hours } = p.extensions.openingHours;
+  return `<details><summary class="${today.open ? "open" : "closed"}">${today.text}</summary>
+    <ul>${DAYS.map((d, i) => `<li><span>${DAY_LABELS[i]}</span><span>${formatRanges(hours[d])}</span></li>`).join("")}</ul>
+    <p class="source">An Feiertagen abweichend. <a href="${escapeHtml(source)}" target="_blank" rel="noopener">Quelle</a></p></details>`;
+}
+
+function routeUrl({ address }) {
+  const destination = `${address.street}, ${address.zip} ${address.city}, ${address.country}`;
+  return `https://www.google.com/maps/dir/?${new URLSearchParams({ api: "1", destination })}`;
+}
+
+function reportUrl(p) {
+  const title = `Fehler melden: ${p.name}`;
+  const body = `Eintrag: ${p.name} (${p.id})\n\nWas stimmt nicht?\n`;
+  // encodeURIComponent, weil Mailprogramme "+" nicht als Leerzeichen lesen
+  const query = (subject) => `${subject}=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+  return REPORT_EMAIL ? `mailto:${REPORT_EMAIL}?${query("subject")}` : `${REPORT_ISSUES}?${query("title")}`;
+}
+
 function popupHtml(p) {
   const { street, zip, city, country } = p.address;
   const prices = p.prices
     .map((x) => `<li><span>${escapeHtml(x.label)}</span><b>${euro(x)}</b></li>`).join("");
   const phone = p.contact.phone
     ? `<a href="tel:${escapeHtml(p.contact.phone.replace(/[^+\d]/g, ""))}">${escapeHtml(p.contact.phone)}</a><br>` : "";
-  const date = new Date(p.verification.checkedAt).toLocaleDateString("de-DE");
+  const confirmed = state.checks[p.id];
   return `<h2>${escapeHtml(p.name)}</h2>
     <div>${p.services.map((s) => escapeHtml(state.services.get(s).label)).join(", ")}</div>
     <b class="${p.selfPay}">${SELF_PAY[p.selfPay]}${REFERRAL[p.withoutReferral] ?? ""}</b>
     ${p.indicationRequired ? "<div>Medizinischer Grund nötig (Röntgen)</div>" : ""}
     <p>${escapeHtml(street)}<br>${escapeHtml(zip)} ${escapeHtml(city)} (${country})</p>
-    <p>${phone}<a href="${escapeHtml(p.contact.website)}" target="_blank" rel="noopener">Website öffnen</a></p>
+    ${hoursHtml(p)}
+    <p>${phone}<a href="${escapeHtml(p.contact.website)}" target="_blank" rel="noopener">Website öffnen</a><br>
+      <a href="${escapeHtml(routeUrl(p))}" target="_blank" rel="noopener">Route in Google Maps</a><br>
+      <a href="${escapeHtml(reportUrl(p))}" target="_blank" rel="noopener">Fehler melden</a></p>
     ${prices ? `<ul>${prices}</ul>` : ""}
     ${p.note ? `<p>${escapeHtml(p.note)}</p>` : ""}
-    <p class="source">Geprüft am ${date}, <a href="${escapeHtml(p.verification.source)}" target="_blank" rel="noopener">Quelle</a>${
-      p.coordinates.precision === "street" ? ". Pin zeigt die Straße, nicht das Haus." : ""}</p>`;
+    <p class="source">Geprüft am ${formatDate(p.verification.checkedAt)}, <a href="${escapeHtml(p.verification.source)}" target="_blank" rel="noopener">Quelle</a>${
+      p.coordinates.precision === "street" ? ". Pin zeigt die Straße, nicht das Haus." : ""}${
+      confirmed ? `<br>Quelle automatisch bestätigt am ${formatDate(confirmed)}` : ""}</p>`;
 }
 
 function distanceKm(p) {
@@ -77,9 +136,11 @@ function visibleProviders() {
     (country === "all" || p.address.country === country) &&
     (!$("#confirmed").checked || p.selfPay === "yes") &&
     (!$("#priced").checked || p.prices.length > 0) &&
+    (!$("#open").checked || openingToday(p)?.open) &&
     normalize(`${p.name} ${p.address.street} ${p.address.zip} ${p.address.city}`).includes(query));
-  if (state.position) list.sort((a, b) => distanceKm(a) - distanceKm(b));
-  return list;
+  if (!state.position) return list;
+  const radius = Number($("#radius").value) || Infinity;
+  return list.filter((p) => distanceKm(p) <= radius).sort((a, b) => distanceKm(a) - distanceKm(b));
 }
 
 function markCurrent(id) {
@@ -87,7 +148,13 @@ function markCurrent(id) {
     b.setAttribute("aria-current", String(b.dataset.id === id)));
 }
 
-function render({ fit = true } = {}) {
+function emptyMessage() {
+  if ($("#open").checked) return "Kein passender Anbieter mit geprüften Zeiten ist gerade geöffnet. Entferne den Filter, um alle zu sehen.";
+  if (state.position && $("#radius").value) return "Kein passender Anbieter in diesem Umkreis. Vergrößere den Umkreis oder entferne einen Filter.";
+  return "Kein Anbieter passt zu diesen Filtern. Entferne einen Filter oder suche nach einem anderen Ort.";
+}
+
+function render() {
   const list = visibleProviders();
   cluster.clearLayers();
   cluster.addLayers(list.map((p) => state.markers.get(p.id)));
@@ -96,39 +163,95 @@ function render({ fit = true } = {}) {
   $("#notice").hidden = !notices.length;
   $("#notice").textContent = notices.map((c) => c.notice).join(" ");
 
-  $("#count").textContent = list.length
-    ? `${list.length} Anbieter`
-    : "Kein Anbieter passt zu diesen Filtern. Entferne einen Filter oder suche nach einem anderen Ort.";
-  $("#results").innerHTML = list.map((p) => {
+  $("#count").textContent = list.length ? `${list.length} Anbieter` : emptyMessage();
+  $("#open-hint").hidden = !$("#open").checked;
+  $("#results").innerHTML = list.map((p, index) => {
     const km = distanceKm(p);
+    const today = openingToday(p);
     return `<li><button type="button" data-id="${escapeHtml(p.id)}">
+      ${km !== null && index === 0 ? '<span class="nearest">Am nächsten</span>' : ""}
       <span class="row"><strong>${symbol(p.categories[0], "dot")}${escapeHtml(p.name)}</strong>${
-        km === null ? "" : `<small>${Math.round(km)} km</small>`}</span>
+        km === null ? "" : `<small>${km < 1 ? "unter 1" : Math.round(km)} km</small>`}</span>
       <small>${escapeHtml(p.address.street)}, ${escapeHtml(p.address.zip)} ${escapeHtml(p.address.city)}</small>
-      <small class="${p.selfPay}">${SELF_PAY[p.selfPay]}</small></button></li>`;
+      <small class="${p.selfPay}">${SELF_PAY[p.selfPay]}</small>${
+        today ? `<small class="${today.open ? "open" : "closed"}">${today.text}</small>` : ""}</button></li>`;
   }).join("");
 
-  if (fit && list.length) {
-    map.fitBounds(list.map((p) => [p.coordinates.lat, p.coordinates.lng]),
+  // Mit Standort zeigt die Karte ihn und die drei nächsten Anbieter, sonst alle Treffer
+  const points = (state.position ? list.slice(0, 3) : list).map((p) => [p.coordinates.lat, p.coordinates.lng]);
+  if (points.length) {
+    map.fitBounds(state.position ? [state.position, ...points] : points,
       { padding: [45, 45], maxZoom: 13, animate: false });
   }
+}
+
+// Standort des Nutzers: sortiert die Liste nach Entfernung und zeigt ihn auf der Karte
+const here = L.marker([0, 0], {
+  icon: L.divIcon({ className: "here", iconSize: [18, 18] }), title: "Dein Standort", alt: "Dein Standort", interactive: false,
+});
+let request = 0; // Nur die letzte Anfrage zählt, falls sich zwei überschneiden
+
+function setPosition(lat, lng, message) {
+  state.position = L.latLng(lat, lng);
+  here.setLatLng(state.position).addTo(map);
+  $("#locate-status").textContent = message;
+  $("#near-options").hidden = false;
+  render();
+  $("#locate-status").scrollIntoView();
+}
+
+function clearPosition() {
+  request++;
+  state.position = null;
+  here.remove();
+  $("#near").reset();
+  $("#locate-status").textContent = "";
+  $("#near-options").hidden = true;
+  render();
 }
 
 function locate() {
   const status = $("#locate-status");
   if (!navigator.geolocation) {
-    status.textContent = "Dein Browser unterstützt keine Standortabfrage.";
+    status.textContent = "Dein Browser unterstützt keine Standortabfrage. Gib stattdessen eine Adresse ein.";
     return;
   }
+  const current = ++request;
   status.textContent = "Standort wird ermittelt …";
   navigator.geolocation.getCurrentPosition(
     ({ coords }) => {
-      state.position = L.latLng(coords.latitude, coords.longitude);
-      status.textContent = "Nach Luftlinie sortiert. Dein Standort bleibt im Browser.";
-      render({ fit: false });
+      if (current !== request) return;
+      $("#address").value = "";
+      setPosition(coords.latitude, coords.longitude, "Entfernung ab deinem Standort (Luftlinie). Er bleibt in deinem Browser.");
     },
-    () => { status.textContent = "Standort nicht verfügbar. Suche stattdessen nach Ort oder PLZ."; },
+    () => { if (current === request) status.textContent = "Standort nicht verfügbar. Gib stattdessen eine Adresse ein."; },
     { timeout: 10000 });
+}
+
+// Adresse über Nominatim suchen, nur beim Absenden und nicht bei jedem Tastendruck (Nutzungsregeln)
+async function searchAddress(event) {
+  event.preventDefault();
+  const query = $("#address").value.trim();
+  if (!query) return;
+  const status = $("#locate-status");
+  const current = ++request;
+  status.textContent = "Adresse wird gesucht …";
+  const country = $("input[name=country]:checked").value;
+  const params = new URLSearchParams({
+    q: query, format: "jsonv2", limit: "1", "accept-language": "de",
+    countrycodes: country === "all" ? "de,at,ch" : country.toLowerCase(),
+  });
+  try {
+    const response = await fetch(`https://nominatim.openstreetmap.org/search?${params}`, { signal: AbortSignal.timeout(10000) });
+    if (!response.ok) throw new Error(`Nominatim: ${response.status}`);
+    const [hit] = await response.json();
+    if (current !== request) return;
+    if (hit) setPosition(Number(hit.lat), Number(hit.lon), `Entfernung (Luftlinie) ab: ${hit.display_name}`);
+    else status.textContent = "Adresse nicht gefunden. Prüfe die Schreibweise oder gib nur PLZ oder Ort ein.";
+  } catch (error) {
+    console.error(error);
+    if (current === request) status.textContent = "Die Adresssuche ist gerade nicht erreichbar. Versuche es später noch einmal.";
+  }
 }
 
 // Die Anleitung erscheint beim ersten Besuch von selbst, danach nur noch über den Button
@@ -154,12 +277,17 @@ async function load(path, embedded) {
 }
 
 async function start() {
-  const [dataset, borders] = await Promise.all([
+  const [dataset, borders, checks] = await Promise.all([
     load("data/providers.json", window.PROVIDERS),
     load("data/borders.json", window.BORDERS),
+    load("data/checks.json").catch(() => null), // Ergebnis der täglichen Prüfung, die App läuft auch ohne
   ]);
   state.providers = dataset.providers;
   state.categories = dataset.categories;
+  state.checks = checks?.confirmed ?? {};
+  if (checks?.checkedAt) {
+    $("#last-check").textContent = `Quellen zuletzt automatisch geprüft am ${formatDate(checks.checkedAt)}`;
+  }
   state.services = new Map(dataset.services.map((s) => [s.id, s]));
   $("#categories").insertAdjacentHTML("beforeend", state.categories.map((c) =>
     `<label><input type="radio" name="category" value="${escapeHtml(c.id)}"><span>${
@@ -183,14 +311,19 @@ async function start() {
     const marker = L.marker([p.coordinates.lat, p.coordinates.lng], {
       icon: L.divIcon({ className: "pin", iconSize: [20, 20], html: symbol(p.categories[0], "mark") }),
       title: p.name, alt: p.name, category: p.categories[0],
-    }).bindPopup(popupHtml(p), { maxWidth: 300 });
+    }).bindPopup(() => popupHtml(p), { maxWidth: 300 });
     marker.on("popupopen", () => markCurrent(p.id)).on("popupclose", () => markCurrent(null));
     state.markers.set(p.id, marker);
   }
 
+  $("#open-hint").textContent = `Öffnungszeiten sind für ${
+    state.providers.filter((p) => p.extensions?.openingHours).length} von ${state.providers.length} Anbietern geprüft. Die übrigen sind ausgeblendet.`;
   $("#filters").addEventListener("input", () => render());
   $("#filters").addEventListener("submit", (event) => event.preventDefault());
+  $("#near").addEventListener("submit", searchAddress);
   $("#locate").addEventListener("click", locate);
+  $("#near-clear").addEventListener("click", clearPosition);
+  $("#radius").addEventListener("change", render);
   $("#results").addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button) return;
@@ -200,6 +333,8 @@ async function start() {
     open();
     // Bei mehreren Anbietern an einer Adresse schließt der Zoom das Popup wieder
     if (!marker.isPopupOpen()) open();
+    // Danach die Karte noch einmal ausrichten, damit das Popup auf kleinen Bildschirmen ganz sichtbar ist
+    setTimeout(() => marker.getPopup().update());
     if (matchMedia("(max-width: 760px)").matches) $("#map").scrollIntoView();
   });
   render();

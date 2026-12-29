@@ -239,6 +239,32 @@
         "source": "https://orthopaedie-em-veedel.de/koerperzusammensetzungsanalyse/",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "08:00-13:00",
+            "14:00-17:00"
+          ],
+          "tue": [
+            "08:00-13:00",
+            "14:00-17:00"
+          ],
+          "wed": [
+            "08:00-13:00"
+          ],
+          "thu": [
+            "08:00-13:00",
+            "14:00-17:00"
+          ],
+          "fri": [
+            "08:00-13:00"
+          ],
+          "sat": [],
+          "sun": [],
+          "source": "https://orthopaedie-em-veedel.de/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -270,9 +296,9 @@
       "withoutReferral": null,
       "indicationRequired": true,
       "prices": [],
-      "note": "Nennt Knochendichte- und Körperzusammensetzungsmessung. Preis und Selbstzahler-Regelung bitte erfragen.",
+      "note": "Körperzusammensetzung per DXA ist beschrieben. Preis und Selbstzahler-Regelung bitte erfragen.",
       "verification": {
-        "source": "https://orthopaedie-koeln-widdersdorf.de/category/diagnostik/",
+        "source": "https://orthopaedie-koeln-widdersdorf.de/knochendichtemessung/",
         "checkedAt": "2026-12-29",
         "method": "website"
       }
@@ -320,6 +346,29 @@
         "source": "https://www.dzh.at/knochendichte",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "07:00-18:00"
+          ],
+          "tue": [
+            "08:00-18:00"
+          ],
+          "wed": [
+            "08:00-18:00"
+          ],
+          "thu": [
+            "08:00-18:00"
+          ],
+          "fri": [
+            "08:00-18:00"
+          ],
+          "sat": [],
+          "sun": [],
+          "source": "https://www.dzh.at/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -365,6 +414,29 @@
         "source": "https://www.dzmed22.at/page/knochendichte",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "07:30-19:00"
+          ],
+          "tue": [
+            "07:30-19:00"
+          ],
+          "wed": [
+            "07:30-19:00"
+          ],
+          "thu": [
+            "07:30-19:00"
+          ],
+          "fri": [
+            "07:30-18:00"
+          ],
+          "sat": [],
+          "sun": [],
+          "source": "https://www.dzmed22.at/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -454,6 +526,29 @@
         "source": "https://www.radiologiewaehring.at/unsere-leistungen/body-composition-dxa-body-scan/",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "08:30-18:00"
+          ],
+          "tue": [
+            "08:30-18:00"
+          ],
+          "wed": [
+            "08:30-18:00"
+          ],
+          "thu": [
+            "08:30-18:00"
+          ],
+          "fri": [
+            "08:30-18:00"
+          ],
+          "sat": [],
+          "sun": [],
+          "source": "https://www.radiologiewaehring.at/unsere-leistungen/body-composition-dxa-body-scan/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -490,6 +585,29 @@
         "source": "https://www.radiologisch.at/untersuchungen",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "08:00-18:00"
+          ],
+          "tue": [
+            "08:00-18:00"
+          ],
+          "wed": [
+            "08:00-19:00"
+          ],
+          "thu": [
+            "08:00-19:00"
+          ],
+          "fri": [
+            "08:00-16:00"
+          ],
+          "sat": [],
+          "sun": [],
+          "source": "https://www.radiologisch.at/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -632,6 +750,29 @@
         "source": "https://www.roentgen-graz.at/knochendichtemessung",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "07:30-17:00"
+          ],
+          "tue": [
+            "07:30-17:00"
+          ],
+          "wed": [
+            "07:30-17:00"
+          ],
+          "thu": [
+            "07:30-17:00"
+          ],
+          "fri": [
+            "07:30-13:00"
+          ],
+          "sat": [],
+          "sun": [],
+          "source": "https://www.roentgen-graz.at/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -751,14 +892,23 @@
         "precision": "address"
       },
       "contact": {
-        "phone": null,
+        "phone": "+41 79 293 36 22",
         "website": "https://fitexpert.ch/de/home/"
       },
-      "selfPay": "unclear",
+      "selfPay": "yes",
       "withoutReferral": null,
       "indicationRequired": true,
-      "prices": [],
-      "note": "Personal-Training-Anbieter mit DEXA-Scan im Angebot. Preis und Ort der Messung bitte erfragen.",
+      "prices": [
+        {
+          "services": [
+            "body_composition"
+          ],
+          "label": "DEXA-Scan",
+          "amount": 275.0,
+          "currency": "CHF"
+        }
+      ],
+      "note": "Personal-Training-Anbieter mit DEXA-Scan im Angebot. Preis laut Preisliste auf der Website. Ort der Messung bitte erfragen.",
       "verification": {
         "source": "https://fitexpert.ch/de/testing/",
         "checkedAt": "2026-12-29",
@@ -2616,6 +2766,29 @@
         "source": "https://www.labors.at/faq/",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "07:00-17:00"
+          ],
+          "tue": [
+            "07:00-17:00"
+          ],
+          "wed": [
+            "07:00-17:00"
+          ],
+          "thu": [
+            "07:00-17:00"
+          ],
+          "fri": [
+            "07:00-15:30"
+          ],
+          "sat": [],
+          "sun": [],
+          "source": "https://www.labors.at/standorte/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -2651,6 +2824,29 @@
         "source": "https://www.labors.at/faq/",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "07:00-15:30"
+          ],
+          "tue": [
+            "07:00-15:30"
+          ],
+          "wed": [
+            "07:00-15:30"
+          ],
+          "thu": [
+            "07:00-15:30"
+          ],
+          "fri": [
+            "07:00-15:30"
+          ],
+          "sat": [],
+          "sun": [],
+          "source": "https://www.labors.at/standorte/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -2686,6 +2882,29 @@
         "source": "https://www.labors.at/faq/",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "07:00-15:30"
+          ],
+          "tue": [
+            "07:00-15:30"
+          ],
+          "wed": [
+            "07:00-15:30"
+          ],
+          "thu": [
+            "07:00-15:30"
+          ],
+          "fri": [
+            "07:00-15:30"
+          ],
+          "sat": [],
+          "sun": [],
+          "source": "https://www.labors.at/standorte/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -2721,6 +2940,29 @@
         "source": "https://www.labors.at/faq/",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "07:00-15:30"
+          ],
+          "tue": [
+            "07:00-15:30"
+          ],
+          "wed": [
+            "07:00-15:30"
+          ],
+          "thu": [
+            "07:00-15:30"
+          ],
+          "fri": [
+            "07:00-15:30"
+          ],
+          "sat": [],
+          "sun": [],
+          "source": "https://www.labors.at/standorte/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -2756,6 +2998,29 @@
         "source": "https://www.labors.at/faq/",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "07:00-15:30"
+          ],
+          "tue": [
+            "07:00-15:30"
+          ],
+          "wed": [
+            "07:00-15:30"
+          ],
+          "thu": [
+            "07:00-15:30"
+          ],
+          "fri": [
+            "07:00-15:30"
+          ],
+          "sat": [],
+          "sun": [],
+          "source": "https://www.labors.at/standorte/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -2791,6 +3056,29 @@
         "source": "https://www.labors.at/faq/",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "07:00-15:30"
+          ],
+          "tue": [
+            "07:00-15:30"
+          ],
+          "wed": [
+            "07:00-15:30"
+          ],
+          "thu": [
+            "07:00-15:30"
+          ],
+          "fri": [
+            "07:00-15:30"
+          ],
+          "sat": [],
+          "sun": [],
+          "source": "https://www.labors.at/standorte/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -2826,6 +3114,29 @@
         "source": "https://www.labors.at/faq/",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "07:00-15:30"
+          ],
+          "tue": [
+            "07:00-15:30"
+          ],
+          "wed": [
+            "07:00-15:30"
+          ],
+          "thu": [
+            "07:00-15:30"
+          ],
+          "fri": [
+            "07:00-15:30"
+          ],
+          "sat": [],
+          "sun": [],
+          "source": "https://www.labors.at/standorte/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -2861,6 +3172,29 @@
         "source": "https://www.labors.at/faq/",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "07:00-15:30"
+          ],
+          "tue": [
+            "07:00-15:30"
+          ],
+          "wed": [
+            "07:00-15:30"
+          ],
+          "thu": [
+            "07:00-15:30"
+          ],
+          "fri": [
+            "07:00-15:30"
+          ],
+          "sat": [],
+          "sun": [],
+          "source": "https://www.labors.at/standorte/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -2896,6 +3230,29 @@
         "source": "https://www.labors.at/faq/",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "07:00-15:30"
+          ],
+          "tue": [
+            "07:00-15:30"
+          ],
+          "wed": [
+            "07:00-15:30"
+          ],
+          "thu": [
+            "07:00-15:30"
+          ],
+          "fri": [
+            "07:00-15:30"
+          ],
+          "sat": [],
+          "sun": [],
+          "source": "https://www.labors.at/standorte/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -2931,6 +3288,29 @@
         "source": "https://ihrlabor.at/faq/",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "07:00-15:30"
+          ],
+          "tue": [
+            "07:00-15:30"
+          ],
+          "wed": [
+            "07:00-15:30"
+          ],
+          "thu": [
+            "07:00-15:30"
+          ],
+          "fri": [
+            "07:00-15:30"
+          ],
+          "sat": [],
+          "sun": [],
+          "source": "https://ihrlabor.at/faq/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -2966,6 +3346,29 @@
         "source": "https://ihrlabor.at/faq/",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "07:00-15:30"
+          ],
+          "tue": [
+            "07:00-15:30"
+          ],
+          "wed": [
+            "07:00-15:30"
+          ],
+          "thu": [
+            "07:00-15:30"
+          ],
+          "fri": [
+            "07:00-15:30"
+          ],
+          "sat": [],
+          "sun": [],
+          "source": "https://ihrlabor.at/faq/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -3001,6 +3404,29 @@
         "source": "https://ihrlabor.at/faq/",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "07:00-15:30"
+          ],
+          "tue": [
+            "07:00-15:30"
+          ],
+          "wed": [
+            "07:00-15:30"
+          ],
+          "thu": [
+            "07:00-15:30"
+          ],
+          "fri": [
+            "07:00-15:30"
+          ],
+          "sat": [],
+          "sun": [],
+          "source": "https://ihrlabor.at/faq/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -3036,6 +3462,29 @@
         "source": "https://ihrlabor.at/faq/",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "08:00-12:30"
+          ],
+          "tue": [
+            "08:00-12:30"
+          ],
+          "wed": [
+            "08:00-12:30"
+          ],
+          "thu": [
+            "08:00-12:30"
+          ],
+          "fri": [
+            "08:00-12:30"
+          ],
+          "sat": [],
+          "sun": [],
+          "source": "https://ihrlabor.at/faq/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -3071,6 +3520,29 @@
         "source": "https://ihrlabor.at/faq/",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "07:00-15:30"
+          ],
+          "tue": [
+            "07:00-15:30"
+          ],
+          "wed": [
+            "07:00-15:30"
+          ],
+          "thu": [
+            "07:00-15:30"
+          ],
+          "fri": [
+            "07:00-15:30"
+          ],
+          "sat": [],
+          "sun": [],
+          "source": "https://ihrlabor.at/faq/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -3106,6 +3578,29 @@
         "source": "https://ihrlabor.at/faq/",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "07:00-15:30"
+          ],
+          "tue": [
+            "07:00-15:30"
+          ],
+          "wed": [
+            "07:00-15:30"
+          ],
+          "thu": [
+            "07:00-15:30"
+          ],
+          "fri": [
+            "07:00-15:30"
+          ],
+          "sat": [],
+          "sun": [],
+          "source": "https://ihrlabor.at/faq/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -3141,6 +3636,29 @@
         "source": "https://ihrlabor.at/faq/",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "07:00-15:30"
+          ],
+          "tue": [
+            "07:00-15:30"
+          ],
+          "wed": [
+            "07:00-15:30"
+          ],
+          "thu": [
+            "07:00-15:30"
+          ],
+          "fri": [
+            "07:00-15:30"
+          ],
+          "sat": [],
+          "sun": [],
+          "source": "https://ihrlabor.at/faq/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -3176,6 +3694,29 @@
         "source": "https://ihrlabor.at/faq/",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "07:00-15:30"
+          ],
+          "tue": [
+            "07:00-15:30"
+          ],
+          "wed": [
+            "07:00-15:30"
+          ],
+          "thu": [
+            "07:00-15:30"
+          ],
+          "fri": [
+            "07:00-15:30"
+          ],
+          "sat": [],
+          "sun": [],
+          "source": "https://ihrlabor.at/faq/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -3211,6 +3752,29 @@
         "source": "https://ihrlabor.at/faq/",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "07:00-17:30"
+          ],
+          "tue": [
+            "07:00-17:30"
+          ],
+          "wed": [
+            "07:00-17:30"
+          ],
+          "thu": [
+            "07:00-17:30"
+          ],
+          "fri": [
+            "07:00-16:30"
+          ],
+          "sat": [],
+          "sun": [],
+          "source": "https://ihrlabor.at/faq/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -3985,6 +4549,31 @@
         "source": "https://walkin-labor.ch/",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "08:00-19:00"
+          ],
+          "tue": [
+            "08:00-19:00"
+          ],
+          "wed": [
+            "08:00-19:00"
+          ],
+          "thu": [
+            "08:00-19:00"
+          ],
+          "fri": [
+            "08:00-19:00"
+          ],
+          "sat": [
+            "09:00-13:00"
+          ],
+          "sun": [],
+          "source": "https://walkin-labor.ch/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -4020,6 +4609,34 @@
         "source": "https://walkin-labor.ch/",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "07:00-13:00"
+          ],
+          "tue": [
+            "08:00-12:00",
+            "13:00-17:00"
+          ],
+          "wed": [
+            "07:00-13:00"
+          ],
+          "thu": [
+            "08:00-12:00",
+            "13:00-17:00"
+          ],
+          "fri": [
+            "07:00-13:00"
+          ],
+          "sat": [
+            "08:00-12:00",
+            "12:30-16:00"
+          ],
+          "sun": [],
+          "source": "https://walkin-labor.ch/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -4055,6 +4672,36 @@
         "source": "https://dropinlab.ch/",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "07:30-12:30",
+            "13:00-16:30"
+          ],
+          "tue": [
+            "07:30-12:30",
+            "13:00-16:30"
+          ],
+          "wed": [
+            "07:30-12:30",
+            "13:00-16:30"
+          ],
+          "thu": [
+            "07:30-12:30",
+            "13:00-16:30"
+          ],
+          "fri": [
+            "07:30-12:30",
+            "13:00-16:30"
+          ],
+          "sat": [
+            "09:00-13:00"
+          ],
+          "sun": [],
+          "source": "https://dropinlab.ch/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -4090,6 +4737,34 @@
         "source": "https://dropinlab.ch/",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "08:45-12:30",
+            "13:00-17:00"
+          ],
+          "tue": [
+            "07:30-12:30",
+            "13:00-15:45"
+          ],
+          "wed": [
+            "08:45-12:30",
+            "13:00-17:00"
+          ],
+          "thu": [
+            "08:45-12:30",
+            "13:00-17:00"
+          ],
+          "fri": [
+            "07:30-12:30",
+            "13:00-15:45"
+          ],
+          "sat": [],
+          "sun": [],
+          "source": "https://dropinlab.ch/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {
@@ -4125,6 +4800,31 @@
         "source": "https://labtogo.ch/bluttests/",
         "checkedAt": "2026-12-29",
         "method": "website"
+      },
+      "extensions": {
+        "openingHours": {
+          "mon": [
+            "07:30-17:00"
+          ],
+          "tue": [
+            "07:30-17:00"
+          ],
+          "wed": [
+            "07:30-17:00"
+          ],
+          "thu": [
+            "07:30-17:00"
+          ],
+          "fri": [
+            "07:30-17:00"
+          ],
+          "sat": [
+            "08:00-12:00"
+          ],
+          "sun": [],
+          "source": "https://labtogo.ch/",
+          "checkedAt": "2026-12-29"
+        }
       }
     },
     {

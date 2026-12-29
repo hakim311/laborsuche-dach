@@ -17,10 +17,32 @@
     <button id="guide-open" type="button">So funktioniert’s</button>
   </header>
 
+  <form id="near">
+    <label class="search" for="address"><span>Dein Standort</span></label>
+    <div class="address">
+      <input id="address" type="search" placeholder="Adresse, PLZ oder Ort" autocomplete="street-address" required>
+      <button type="submit">Suchen</button>
+    </div>
+    <button id="locate" type="button">Meinen Standort verwenden</button>
+    <p id="locate-status" role="status"></p>
+    <div id="near-options" hidden>
+      <label>Umkreis
+        <select id="radius">
+          <option value="">egal</option>
+          <option value="10">10 km</option>
+          <option value="25">25 km</option>
+          <option value="50">50 km</option>
+          <option value="100">100 km</option>
+        </select>
+      </label>
+      <button id="near-clear" type="button">Standort entfernen</button>
+    </div>
+  </form>
+
   <form id="filters" role="search">
     <label class="search">
-      <span>Name, Ort oder PLZ</span>
-      <input id="query" type="search" placeholder="z. B. München oder 90402" autocomplete="off">
+      <span>Anbieter filtern</span>
+      <input id="query" type="search" placeholder="Name, Ort oder PLZ" autocomplete="off">
     </label>
     <fieldset>
       <legend>Untersuchung</legend>
@@ -39,12 +61,13 @@
     </fieldset>
     <label class="check"><input id="confirmed" type="checkbox"> Nur bestätigte Selbstzahler-Angebote</label>
     <label class="check"><input id="priced" type="checkbox"> Nur mit veröffentlichtem Preis</label>
-    <button id="locate" type="button">Nach Entfernung sortieren</button>
-    <p id="locate-status" role="status"></p>
+    <label class="check"><input id="open" type="checkbox"> Jetzt geöffnet</label>
+    <p id="open-hint" hidden></p>
   </form>
 
   <p id="notice" hidden></p>
   <p id="count" role="status"></p>
+  <p id="last-check"></p>
   <ul id="results"></ul>
 </aside>
 <main id="map" aria-label="Karte der Anbieter"></main>
@@ -52,7 +75,7 @@
   <h2 id="guide-title">So findest du deinen Anbieter</h2>
   <ol>
     <li><b>Untersuchung wählen.</b> DEXA misst Körperfett und Muskelmasse. Beim Bluttest gehst du ohne Überweisung direkt ins Labor.</li>
-    <li><b>Ort eingeben.</b> Suche nach Stadt oder PLZ, oder sortiere die Liste nach Entfernung.</li>
+    <li><b>Standort angeben.</b> Gib deine Adresse oder PLZ ein oder verwende deinen Standort. Der nächste Anbieter steht dann oben.</li>
     <li><b>Anbieter anklicken.</b> In der Liste oder auf der Karte. Du siehst Adresse, Kontakt und, falls veröffentlicht, den Preis.</li>
     <li><b>Vorher anrufen.</b> Frag nach Termin und Preis. Bei DEXA auch, ob du einen medizinischen Grund brauchst.</li>
   </ol>

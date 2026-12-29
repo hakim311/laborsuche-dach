@@ -18,6 +18,15 @@ The app itself is in German.
 | DEXA body composition | 3 | 11 | 4 | 18 |
 | Self-pay blood test | 47 | 19 | 23 | 89 |
 
+## What the app can do
+
+- **Find the nearest provider:** enter an address or postal code, or use the device location. The list is sorted by straight-line distance, with an optional radius.
+- **Filter:** by examination, country, self-pay offer, published price and "Jetzt geöffnet" (open now).
+- **Details for each provider:** services, price, contact, today's opening hours, directions in Google Maps, source and check date.
+- **Report an error ("Fehler melden"):** data goes out of date. With the link in the details window, clients can report a wrong entry. The provider's name is already filled in.
+- **Guide:** opens on the first visit and stays available under "So funktioniert's" (how it works).
+- **Desktop and phone:** on small screens, the map is above the list.
+
 ## Run it locally
 
 With Python, no installation needed:
@@ -48,7 +57,7 @@ python -m unittest discover -s tests
 2. **Check with the provider:** a provider is only included if its own website describes the service. For networks, their official list of locations is used.
 3. **Separate body composition from bone density:** the page must offer body fat or body composition by DEXA as a service. Bone density alone, BIA scales, 3D scanners and mere device features are not enough.
 4. **Geocode:** with Nominatim (`scripts/geocode.py`). Five addresses could only be located to the street or square and are marked as such (`precision: "street"`).
-5. **Check automatically:** `scripts/validate.py` checks the schema, postal codes, coordinates, duplicates and the rule "no DEXA without body composition".
+5. **Check automatically:** `scripts/validate.py` checks the schema, postal codes, coordinates, duplicates, opening hours and the rule "no DEXA without body composition".
 
 13 candidates that were checked and rejected are listed with reasons in `data/excluded.json`.
 
@@ -56,9 +65,18 @@ Research and code were created with AI (Claude). More in [VORGEHEN.en.md](VORGEH
 
 ### What came out of it
 
-- **According to the German Commission on Radiological Protection (SSK), DEXA without a medical reason is not permitted in Germany** ([statement 2015, in German](https://ssk.de/publikationen/2015/dxa)). The Swiss expert commission also sees no justification for lifestyle measurements ([statement 2025, in German](https://www.bag.admin.ch/dam/de/sd-web/phmZxeMtZAJ6/2025-08-12_Stellungnahme%20DEXA-Lifestyle%20Anwendungen.pdf)). This directly affects the offer for coaching clients, so the app shows a notice.
+- **According to the German Commission on Radiological Protection (SSK), DEXA without a medical reason is not permitted in Germany** ([statement 2015, in German](https://ssk.de/publikationen/2015/dxa)). The Swiss expert commission also sees no justification for lifestyle measurements ([statement 2025, in German](https://www.bag.admin.ch/dam/de/sd-web/phmZxeMtZAJ6/2025-08-12_Stellungnahme%20DEXA-Lifestyle%20Anwendungen.pdf)), but lists exceptions, for example for obesity or elite sport. This directly affects the offer for coaching clients, so the app shows a notice.
 - This probably explains the distribution: 11 of the 18 DEXA providers are in Austria, only 3 in Germany.
 - Search results are not reliable: a blood test offer in Munich could no longer be found on the live page.
+
+### Daily check
+
+A GitHub workflow (`.github/workflows/daily-check.yml`) fetches all sources every morning, without a server of its own. It can also be started by hand: tab **Actions**, **Tägliche Prüfung**, **Run workflow**. The result is stored in `data/checks.json` and shown in the app.
+
+- **"Geprüft am" (checked on):** date of the content check. The workflow does not change it.
+- **"Quelle automatisch bestätigt am" (source confirmed automatically on):** the page is reachable and still mentions the service, and for networks also the postal code of the location. Prices and opening hours are not checked.
+
+Sources with problems are listed in the log of the run. They keep their last date until a person takes a look, because some websites block automatic requests.
 
 ### Limits
 
@@ -66,6 +84,7 @@ Research and code were created with AI (Claude). More in [VORGEHEN.en.md](VORGEH
 - A spot check in five cities found no new DEXA providers, but does not prove that the list is complete ([details](VORGEHEN.en.md#spot-check-was-anything-missed)).
 - Websites were checked, but nobody was called.
 - 38 blood labs are documented through the location list of Mein Direktlabor, and 16 Swiss collection points through the one of Vitalcheck (`method: "network_list"`).
+- Opening hours are stored for 29 of the 107 providers. The others do not publish any on the pages checked, or have not been checked yet. In that case the app refers to the website.
 - Four DEXA providers give no information about self-pay. They are set to `unclear`.
 
 ## Scaling to more regions
@@ -88,6 +107,7 @@ Another network needs a new `parse` function, the rest of the process stays the 
 | JSON file instead of a database | Enough for about 100 entries. Changes can be followed in Git. |
 | Filtering in the browser | All data fits into one request, so filters react instantly. |
 | `unclear` instead of yes or no | Missing information is visible instead of guessed. |
+| Address search with Nominatim, only on submit | Free and without a key. The entered address is sent to OpenStreetMap, the device location stays in the browser. |
 | Colour and shape per category | Can be told apart without colour vision. |
 | Grouped pins | Many providers in Vienna and Zurich are close together. The ring shows the share of each category. |
 
@@ -132,7 +152,7 @@ A provider (the texts in the data are in German):
 ### Extending it
 
 - **New category:** add one entry each in `categories` and `services`. The app picks up the filter, colour, shape and notice without code changes.
-- **New field:** first store it under `extensions`. If it proves useful, it becomes an optional field in the schema and `schemaVersion` goes up to 1.1.
+- **New field:** first store it under `extensions`. Opening hours are stored this way (`extensions.openingHours`, with their own source). If it proves useful, it becomes an optional field in the schema and `schemaVersion` goes up to 1.1.
 - **Breaking change:** `schemaVersion` 2.0 and a new API path `/v2`.
 
 ### API
@@ -147,10 +167,8 @@ A provider (the texts in the data are in German):
 
 1. Call all DEXA practices and ask about body composition, the required medical reason and the self-pay price.
 2. Close the regional gaps (see Limits).
-3. Run `recheck.py` automatically every month.
-4. Let clients report outdated entries directly on the map.
-5. Add a postal code search with a radius, independent of the user's own location.
-6. For live use, choose a tile provider with a contract or Google Maps, because the OSM servers are only meant for light use. What Google Maps requires is described in [VORGEHEN.en.md](VORGEHEN.en.md#6-open-questions-for-you).
+3. Point "Fehler melden" (report an error) to a company email address (`REPORT_EMAIL` in `app.js`). For now the link opens a GitHub issue, for which clients need an account.
+4. For live use, choose a tile provider with a contract or Google Maps, because the OSM servers are only meant for light use. What Google Maps requires is described in [VORGEHEN.en.md](VORGEHEN.en.md#6-open-questions-for-you).
 
 ## Project structure
 
@@ -158,6 +176,7 @@ A provider (the texts in the data are in German):
 index.html, styles.css, app.js   map
 VORGEHEN.md                      reasoning, problems, role of AI
 README.en.md, VORGEHEN.en.md     English versions
+.github/workflows/               daily check of the sources
 data/                            providers, rejected candidates, country borders
 schema/                          JSON schema and API draft
 scripts/                         scraper, geocoding, validation, source check

@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from recheck import missing_services
+from recheck import is_listed, missing_services, updated_checks
 from scrape_direktlabor import compare, parse
 from validate import validate
 
@@ -35,6 +35,12 @@ class ValidateTest(unittest.TestCase):
             data["providers"].append({**data["providers"][-1], "id": "kopie"})
             data["meta"]["count"] += 1
         self.assertIn("doppelte Adresse", self.errors_after(change))
+
+    def test_rejects_invalid_opening_hours(self):
+        def change(data):
+            provider = next(p for p in data["providers"] if "extensions" in p)
+            provider["extensions"]["openingHours"]["mon"] = ["17:00-08:00"]
+        self.assertIn("ungültige Öffnungszeiten", self.errors_after(change))
 
     def test_new_category_needs_only_data(self):
         def change(data):
@@ -67,6 +73,16 @@ class RecheckTest(unittest.TestCase):
     def test_flags_page_that_only_mentions_bone_density(self):
         html = "<p>Knochendichtemessung mit DXA</p>"
         self.assertEqual(missing_services(html, ["body_composition", "bone_density"]), ["body_composition"])
+
+    def test_network_location_must_still_be_listed(self):
+        jena = next(p for p in DATASET["providers"] if p["address"]["city"] == "Jena")
+        self.assertTrue(is_listed(HTML, jena))
+        self.assertFalse(is_listed("<p>Selbstzahler willkommen</p>", jena))
+
+    def test_unconfirmed_provider_keeps_its_last_date(self):
+        previous = {"confirmed": {"a": "2026-12-29", "b": "2026-12-29", "geloescht": "2026-12-29"}}
+        result = updated_checks(previous, {"a", "b", "c"}, {"a"}, "2026-12-30")
+        self.assertEqual(result, {"checkedAt": "2026-12-30", "confirmed": {"a": "2026-12-30", "b": "2026-12-29"}})
 
 
 if __name__ == "__main__":

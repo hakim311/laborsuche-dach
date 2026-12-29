@@ -14,6 +14,22 @@ ZIP = {"DE": r"\d{5}", "AT": r"\d{4}", "CH": r"\d{4}"}
 BOX = {"DE": (47.2, 55.1, 5.8, 15.1), "AT": (46.3, 49.1, 9.5, 17.2), "CH": (45.8, 47.9, 5.9, 10.5)}
 
 
+DAYS = {"mon", "tue", "wed", "thu", "fri", "sat", "sun"}
+RANGE = r"([01]\d|2[0-3]):[0-5]\d-([01]\d|2[0-3]):[0-5]\d"
+
+
+def check_opening_hours(hours):
+    """Format von extensions.openingHours: je Tag eine Liste wie ["08:00-13:00", "14:00-17:00"]."""
+    if set(hours) != DAYS | {"source", "checkedAt"}:
+        yield "Öffnungszeiten unvollständig"
+        return
+    for day in DAYS:
+        ranges = hours[day]
+        times = [t for r in ranges for t in r.split("-")]
+        if not all(re.fullmatch(RANGE, r) for r in ranges) or times != sorted(set(times)):
+            yield f"ungültige Öffnungszeiten ({day})"
+
+
 def check_provider(p, categories, service_category):
     """Regeln, die ein JSON-Schema nicht ausdrücken kann."""
     a, c = p["address"], p["coordinates"]
@@ -38,6 +54,8 @@ def check_provider(p, categories, service_category):
         yield "Hinweis auf medizinische Indikation fehlt"
     if "blood" in p["categories"] and p["selfPay"] != "yes":
         yield "Blutlabor ohne bestätigte Selbstzahler-Option"
+    if "openingHours" in p.get("extensions", {}):
+        yield from check_opening_hours(p["extensions"]["openingHours"])
 
 
 def validate(data):
