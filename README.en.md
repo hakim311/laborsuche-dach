@@ -116,14 +116,23 @@ The data has been checked, but it is not perfect. This overview shows what can b
 
 ## Scaling to more regions
 
-`scripts/scrape_direktlabor.py` reads the location list of a nationwide lab network, compares it with the existing data, geocodes new locations and reports changed or removed ones. Suggestions are saved in `data/candidates.json`. With `--apply`, as in the daily check, they are applied directly.
+How can more providers be added without searching for everything by hand? That depends on the type of provider.
+
+**Blood labs: mostly automatic.** Lab networks publish a list of all their locations. A script reads the list from Mein Direktlabor and works like this:
+
+1. It compares the list with the existing data.
+2. It finds new, changed and closed labs.
+3. It finds the point on the map for each new address.
+4. It saves new labs as suggestions in `data/candidates.json`. The daily check applies the changes directly (`--apply`).
+
+To add another network, only the part that reads its website has to be written (`parse`). The rest of the process stays the same.
+
+**DEXA: mostly by hand.** There is no central list, and many websites only mean bone density when they say DEXA. That is why a person has to check each provider.
 
 ```
-python scripts/scrape_direktlabor.py
-python scripts/recheck.py               # are all sources still valid?
+python scripts/scrape_direktlabor.py    # find new, changed and closed labs
+python scripts/recheck.py               # check whether all sources are still valid
 ```
-
-Another network needs a new `parse` function, the rest of the process stays the same. The approach suits DEXA less well: there are no central lists, and telling it apart from bone density needs a careful look.
 
 ## Decisions
 
