@@ -1,9 +1,10 @@
 """Liest alle Standorte von Mein Direktlabor und vergleicht sie mit data/providers.json.
 
 Neue Standorte werden geokodiert und als Vorschläge in data/candidates.json gespeichert.
-Das Skript ändert den Datenbestand nicht selbst, ein Mensch prüft und übernimmt die Vorschläge.
+Mit --apply übernimmt das Skript neue, geänderte und entfallene Standorte direkt in den Datenbestand.
+Das ist nur hier vertretbar, weil die offizielle Liste des Netzwerks selbst der Beleg ist.
 
-Aufruf: python scripts/scrape_direktlabor.py [--html gespeicherte_seite.html] [--no-geocode]
+Aufruf: python scripts/scrape_direktlabor.py [--apply] [--html gespeicherte_seite.html] [--no-geocode]
 """
 import argparse
 import json
@@ -16,9 +17,11 @@ import requests
 from bs4 import BeautifulSoup
 
 from geocode import geocode
+from validate import validate
 
 URL = "https://www.meindirektlabor.de/standorte/"
 DATA = Path(__file__).resolve().parent.parent / "data"
+MAX_REMOVED = 3  # Fehlen mehr Standorte auf einmal, ist eher die Seite kaputt als das Netzwerk geschrumpft
 
 
 def clean_phone(text):
@@ -89,9 +92,21 @@ def to_provider(x, position):
     }
 
 
+def apply_changes(data, added, changed, gone, today):
+    phones = dict(changed)
+    providers = [p for p in data["providers"] if p["id"] not in gone]
+    for p in providers:
+        if p["id"] in phones:
+            p["contact"]["phone"] = phones[p["id"]]
+    providers += added
+    meta = {**data["meta"], "updatedAt": today, "count": len(providers)}
+    return {**data, "meta": meta, "providers": providers}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--html", type=Path, help="gespeicherte Seite statt Download")
+    parser.add_argument("--apply", action="store_true", help="Änderungen in providers.json übernehmen")
     parser.add_argument("--no-geocode", action="store_true")
     args = parser.parse_args()
 
@@ -105,8 +120,8 @@ def main():
     locations = parse(html)
     if not locations:
         raise SystemExit("Keine Standorte gefunden. Hat sich der Seitenaufbau geändert?")
-    providers = json.loads((DATA / "providers.json").read_text(encoding="utf-8"))["providers"]
-    new, changed, gone = compare(locations, providers)
+    data = json.loads((DATA / "providers.json").read_text(encoding="utf-8"))
+    new, changed, gone = compare(locations, data["providers"])
 
     candidates = []
     for x in new:
@@ -123,6 +138,17 @@ def main():
         print(f"Telefon geändert: {id_} -> {phone}")
     for id_ in gone:
         print(f"Nicht mehr gelistet: {id_}")
+
+    added = [p for p in candidates if p["coordinates"]]  # ohne Koordinaten bleibt es beim Vorschlag
+    if not args.apply or not (added or changed or gone):
+        return
+    if len(gone) > MAX_REMOVED:
+        raise SystemExit(f"{len(gone)} Standorte fehlen auf einmal. Nichts übernommen, bitte von Hand prüfen.")
+    updated = apply_changes(data, added, changed, gone, date.today().isoformat())
+    if errors := validate(updated):
+        raise SystemExit("Nichts übernommen, die Daten wären ungültig:\n" + "\n".join(errors))
+    (DATA / "providers.json").write_text(json.dumps(updated, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("Änderungen übernommen")
 
 
 if __name__ == "__main__":

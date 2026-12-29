@@ -15,6 +15,9 @@ const DAY_LABELS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 // Tage, an denen in allen drei Ländern oft andere Zeiten gelten (Monat-Tag)
 const SPECIAL_DAYS = ["01-01", "12-24", "12-25", "12-26", "12-31"];
 
+// So lange bleibt ein Anbieter sichtbar, wenn die tägliche Prüfung seine Quelle nicht mehr bestätigt
+const HIDE_AFTER_DAYS = 14;
+
 const $ = (selector) => document.querySelector(selector);
 const state = { providers: [], categories: [], services: new Map(), markers: new Map(), position: null, checks: {} };
 
@@ -276,13 +279,19 @@ async function load(path, embedded) {
   return response.json();
 }
 
+// Vermutlich geschlossen: Die Prüfung läuft, hat diesen Anbieter aber lange nicht mehr bestätigt
+function isStale(id, checks) {
+  const last = checks?.confirmed?.[id];
+  return Boolean(last) && (new Date(checks.checkedAt) - new Date(last)) / 86400000 > HIDE_AFTER_DAYS;
+}
+
 async function start() {
   const [dataset, borders, checks] = await Promise.all([
     load("data/providers.json", window.PROVIDERS),
     load("data/borders.json", window.BORDERS),
     load("data/checks.json").catch(() => null), // Ergebnis der täglichen Prüfung, die App läuft auch ohne
   ]);
-  state.providers = dataset.providers;
+  state.providers = dataset.providers.filter((p) => !isStale(p.id, checks));
   state.categories = dataset.categories;
   state.checks = checks?.confirmed ?? {};
   if (checks?.checkedAt) {

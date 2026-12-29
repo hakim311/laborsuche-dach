@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from recheck import is_listed, missing_services, updated_checks
-from scrape_direktlabor import compare, parse
+from scrape_direktlabor import apply_changes, compare, parse, to_provider
 from validate import validate
 
 DATASET = json.loads((ROOT / "data/providers.json").read_text(encoding="utf-8"))
@@ -67,6 +67,19 @@ class ScraperTest(unittest.TestCase):
         others = [p for p in DATASET["providers"] if p["address"]["city"] != "Jena"]
         new, _, _ = compare(parse(HTML), others)
         self.assertEqual([x["city"] for x in new], ["Jena"])
+
+    def test_applies_new_changed_and_closed_locations(self):
+        data = copy.deepcopy(DATASET)
+        jena = next(p for p in data["providers"] if p["address"]["city"] == "Jena")
+        freiburg = next(p for p in data["providers"] if p["address"]["city"] == "Freiburg")
+        location = next(x for x in parse(HTML) if x["city"] == "Jena")
+        added = to_provider(location, {"lat": 50.9, "lng": 11.6, "precision": "address"})
+        result = apply_changes(data, [added], [(freiburg["id"], "+49761123")], [jena["id"]], "2026-12-30")
+        ids = {p["id"]: p for p in result["providers"]}
+        self.assertNotIn(jena["id"], ids)
+        self.assertIn(added["id"], ids)
+        self.assertEqual(ids[freiburg["id"]]["contact"]["phone"], "+49761123")
+        self.assertEqual(validate(result), [])
 
 
 class RecheckTest(unittest.TestCase):

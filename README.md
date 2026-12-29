@@ -9,7 +9,7 @@ Interaktive Karte, auf der Coaching-Kunden Anbieter für zwei Untersuchungen fin
 
 [Karte öffnen](https://hakim311.github.io/laborsuche-dach/) | [Vorgehen und Überlegungen](VORGEHEN.md)
 
-**Stand 29.12.2026:** 107 Anbieter in Deutschland, Österreich und der Schweiz.
+**Stand 29.12.2026:** 107 geprüfte Anbieter in Deutschland, Österreich und der Schweiz. Das sind nicht alle, die es gibt, sondern die, die sich nach den [Regeln unten](#wie-die-daten-entstanden-sind) bestätigen ließen. Bekannte Lücken stehen unter [Grenzen](#grenzen).
 
 | | DE | AT | CH | Gesamt |
 | --- | --- | --- | --- | --- |
@@ -51,15 +51,33 @@ python -m unittest discover -s tests
 
 ## Wie die Daten entstanden sind
 
-1. **Kandidaten finden:** Websuche nach Untersuchung und Stadt, dazu Verzeichnisse. Verzeichnisse liefern nur Hinweise und gelten nie als Beleg.
+1. **Kandidaten finden:** Websuche nach Untersuchung und Stadt, dazu Branchenverzeichnisse, also Websites, die viele Praxen auflisten. Solche Listen sind oft veraltet oder ungenau. Sie liefern deshalb nur Namen zum Prüfen und gelten nie als Beleg.
 2. **Beim Anbieter prüfen:** Aufgenommen wird nur, wessen eigene Website die Leistung beschreibt, bei Netzwerken deren offizielle Standortliste.
 3. **Body Composition von Knochendichte trennen:** Die Seite muss Körperfett oder Körperzusammensetzung per DEXA als Leistung nennen. Reine Knochendichte, BIA-Waagen, 3D-Scanner und bloße Gerätefunktionen reichen nicht.
 4. **Geokodieren:** über Nominatim (`scripts/geocode.py`). Fünf Adressen ließen sich nur auf die Straße oder den Platz genau finden und sind so markiert (`precision: "street"`).
 5. **Automatisch prüfen:** `scripts/validate.py` prüft Schema, PLZ, Koordinaten, Dubletten, Öffnungszeiten und die Regel "kein DEXA ohne Body Composition".
 
-13 geprüfte und verworfene Kandidaten stehen mit Begründung in `data/excluded.json`.
+Woher die Belege für die 107 Anbieter stammen:
 
-Recherche und Code sind mit KI (Claude) entstanden. Mehr dazu in [VORGEHEN.md](VORGEHEN.md#5-rolle-der-ki).
+| Beleg | Anbieter |
+| --- | --- |
+| Eigene Website des Anbieters | 53 |
+| Offizielle Standortliste von [Mein Direktlabor](https://www.meindirektlabor.de/standorte/), einem Netzwerk von Selbstzahler-Laboren in Deutschland | 38 |
+| Offizielle Standortliste von [Vitalcheck](https://www.vitalcheck.ch/de/locations/), einem Anbieter von Bluttests mit Entnahmestellen in der Schweiz | 16 |
+
+Eine offizielle Standortliste veröffentlicht das Unternehmen selbst. Deshalb zählt sie als Beleg, ein fremdes Verzeichnis dagegen nicht.
+
+13 geprüfte und verworfene Kandidaten stehen mit Begründung und Quelle in `data/excluded.json`. Fünf Beispiele:
+
+| Kandidat | Warum nicht aufgenommen | Geprüfte Seite |
+| --- | --- | --- |
+| Arthroklinik Augsburg | Nennt nur Knochendichte | [Link](https://arthro-klinik.de/knochendichtemessung-dxa/) |
+| Uniklinik Köln, Radiologie | Körperzusammensetzung nur als Funktion des Geräts, nicht als Leistung | [Link](https://radiologie.uk-koeln.de/institut/geraeteausstattung/knochendichtemessung-dexa/) |
+| Sport Longevity, München | Misst mit schwachem Strom (BIA), nicht per DEXA | [Link](https://www.sport-longevity.de/unsere-diagnostik-angebote/bodykomposition/) |
+| Charité, Zentrum für Muskel- und Knochenforschung, Berlin | Nur in Studien, nicht für Selbstzahler | [Link](https://zmk.charite.de/leistungen/diagnostik_der_koerperzusammensetzung/) |
+| Labor Dr. Riegel, München | Selbstzahler-Angebot nur in einem Verzeichnis gefunden, nicht beim Anbieter | [Link](https://www.labguide.de/labore/muenchen) |
+
+Mehr zum Vorgehen steht in [VORGEHEN.md](VORGEHEN.md).
 
 ### Was dabei herauskam
 
@@ -69,25 +87,30 @@ Recherche und Code sind mit KI (Claude) entstanden. Mehr dazu in [VORGEHEN.md](V
 
 ### Tägliche Prüfung
 
-Ein GitHub-Workflow (`.github/workflows/daily-check.yml`) ruft jeden Morgen alle Quellen ab, ohne eigenen Server. Er lässt sich auch von Hand starten: Reiter **Actions**, **Tägliche Prüfung**, **Run workflow**. Das Ergebnis steht in `data/checks.json` und erscheint in der App.
+Ein GitHub-Workflow (`.github/workflows/daily-check.yml`) ruft jeden Morgen alle Quellen ab und hält die Karte aktuell, ohne eigenen Server. Er lässt sich auch von Hand starten: Reiter **Actions**, **Tägliche Prüfung**, **Run workflow**. Das Ergebnis steht in `data/checks.json` und erscheint in der App.
 
 - **Geprüft am:** Datum der inhaltlichen Prüfung. Der Workflow ändert es nicht.
 - **Quelle automatisch bestätigt am:** Die Seite ist erreichbar und nennt die Leistung noch, bei Netzwerken auch die PLZ des Standorts. Preise und Öffnungszeiten werden dabei nicht geprüft.
 
-Auffällige Quellen stehen im Protokoll des Laufs. Sie behalten ihr letztes Datum, bis ein Mensch nachsieht, denn manche Websites sperren automatische Abrufe.
+| Änderung | Was automatisch passiert |
+| --- | --- |
+| Neuer, geänderter oder entfallener Standort bei Mein Direktlabor | Wird übernommen, denn die offizielle Liste ist der Beleg. Fehlen mehr als drei auf einmal, ändert das Skript nichts. |
+| Quelle eines Anbieters 14 Tage lang nicht bestätigt | Die App blendet ihn aus. Er bleibt in den Daten und erscheint wieder, sobald die Quelle bestätigt ist. |
+| Neuer DEXA-Anbieter oder anderes Labor | Nichts. Hier muss ein Mensch prüfen, ob die Leistung wirklich passt. |
+
+Auffällige Quellen stehen im Protokoll des Laufs. Die 14 Tage geben Zeit zum Nachsehen, denn manche Websites sperren automatische Abrufe oder sind kurz nicht erreichbar.
 
 ### Grenzen
 
 - Die Liste ist nicht vollständig. Lücken gibt es vor allem bei Blutlaboren in Österreich außerhalb Wiens und in der West- und Südschweiz.
-- Eine Stichprobe in fünf Städten fand keine neuen DEXA-Anbieter, beweist aber keine Vollständigkeit ([Details](VORGEHEN.md#stichprobe-wurde-etwas-übersehen)).
 - Geprüft wurden Websites, es wurde nicht angerufen.
-- 38 Blutlabore sind über die Standortliste von Mein Direktlabor belegt, 16 Schweizer Entnahmestellen über die von Vitalcheck (`method: "network_list"`).
+- Die 54 Blutlabore aus den beiden Netzwerken wurden über deren Standortliste belegt, nicht einzeln geprüft. In den Daten sind sie markiert (`method: "network_list"`).
 - Öffnungszeiten sind für 29 der 107 Anbieter hinterlegt. Die übrigen veröffentlichen keine auf den geprüften Seiten oder wurden noch nicht geprüft, die App verweist dann auf die Website.
 - Bei vier DEXA-Anbietern fehlen Angaben zu Selbstzahlern. Sie stehen auf `unclear`.
 
 ## Auf weitere Regionen skalieren
 
-`scripts/scrape_direktlabor.py` liest die Standortliste eines bundesweiten Labornetzwerks, vergleicht sie mit dem Bestand, geokodiert neue Standorte und meldet geänderte oder entfallene. Vorschläge landen in `data/candidates.json`. Ein Mensch übernimmt sie, damit kein ungeprüfter Eintrag auf die Karte kommt.
+`scripts/scrape_direktlabor.py` liest die Standortliste eines bundesweiten Labornetzwerks, vergleicht sie mit dem Bestand, geokodiert neue Standorte und meldet geänderte oder entfallene. Vorschläge landen in `data/candidates.json`. Mit `--apply`, wie in der täglichen Prüfung, werden sie direkt übernommen.
 
 ```
 python scripts/scrape_direktlabor.py

@@ -42,23 +42,6 @@ Verlangt war mindestens eine Region. Der Start war Bayern, ergänzt um Tirol, mi
 | Eine Nachkontrolle fand bei FitExpert einen Preis, der in den Daten fehlte, und bei einer Kölner Praxis einen zu ungenauen Quellenlink | Beides korrigiert |
 | Beim direkten Öffnen von `index.html` blieb die Karte leer | Verständliche Meldung mit dem richtigen Link ergänzt |
 
-### Stichprobe: Wurde etwas übersehen?
-
-Auf meine Nachfrage hat Claude am 29.12.2026 fünf Städte noch einmal nach DEXA Body Composition durchsucht und die Treffer erst danach mit der Liste verglichen.
-
-| Stadt | Gültige Anbieter gefunden | Davon schon in der Liste |
-| --- | --- | --- |
-| München | 0 | 0 |
-| Köln | 2 | 2 |
-| Leipzig | 0 | 0 |
-| Wien | 5 | 5 |
-| Zürich | 2 | 2 |
-| **Gesamt** | **9** | **9** |
-
-- **Kein neuer Anbieter** kam dazu. Drei weitere Treffer erfüllten die Regeln nicht. Ein Münchner Studio stand zum Beispiel in einem Verzeichnis unter "DEXA/Body Scan", misst laut Beschreibung aber mit schwachem Strom (BIA).
-- **Grenzen:** Die Stichprobe umfasst nur fünf Städte und keine Bluttests. Einen Zürcher Anbieter aus der Liste (FitExpert) fand sie nicht. Sie ist also ein gutes Zeichen, aber kein Beweis für Vollständigkeit.
-- **Nächster Schritt:** alle DACH-Städte ab 100.000 Einwohnern mit denselben Suchbegriffen prüfen und jede Suche protokollieren.
-
 ## 5. Rolle der KI
 
 Recherche, Code und Dokumentation hat Claude nach meinen Vorgaben erstellt. Ich habe die Anwendung lokal getestet, den Scraper gegen die echte Website ausgeführt (38 Standorte, keine Abweichung), das Projekt veröffentlicht und unklare Stellen hinterfragt.

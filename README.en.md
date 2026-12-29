@@ -11,7 +11,7 @@ An interactive map where coaching clients can find providers for two examination
 
 The app itself is in German.
 
-**As of 29 December 2026:** 107 providers in Germany, Austria and Switzerland.
+**As of 29 December 2026:** 107 checked providers in Germany, Austria and Switzerland. These are not all the providers that exist, but the ones that could be confirmed using the [rules below](#how-the-data-was-collected). Known gaps are listed under [Limits](#limits).
 
 | | DE | AT | CH | Total |
 | --- | --- | --- | --- | --- |
@@ -53,15 +53,33 @@ python -m unittest discover -s tests
 
 ## How the data was collected
 
-1. **Find candidates:** web search by examination and city, plus directories. Directories only give hints and never count as proof.
+1. **Find candidates:** web search by examination and city, plus business directories, meaning websites that list many practices. Such lists are often outdated or inaccurate. They only provide names to check and never count as proof.
 2. **Check with the provider:** a provider is only included if its own website describes the service. For networks, their official list of locations is used.
 3. **Separate body composition from bone density:** the page must offer body fat or body composition by DEXA as a service. Bone density alone, BIA scales, 3D scanners and mere device features are not enough.
 4. **Geocode:** with Nominatim (`scripts/geocode.py`). Five addresses could only be located to the street or square and are marked as such (`precision: "street"`).
 5. **Check automatically:** `scripts/validate.py` checks the schema, postal codes, coordinates, duplicates, opening hours and the rule "no DEXA without body composition".
 
-13 candidates that were checked and rejected are listed with reasons in `data/excluded.json`.
+Where the proof for the 107 providers comes from:
 
-Research and code were created with AI (Claude). More in [VORGEHEN.en.md](VORGEHEN.en.md#5-the-role-of-ai).
+| Proof | Providers |
+| --- | --- |
+| The provider's own website | 53 |
+| Official location list of [Mein Direktlabor](https://www.meindirektlabor.de/standorte/), a network of self-pay labs in Germany | 38 |
+| Official location list of [Vitalcheck](https://www.vitalcheck.ch/de/locations/), a provider of blood tests with collection points in Switzerland | 16 |
+
+An official location list is published by the company itself. That is why it counts as proof, while a directory made by someone else does not.
+
+13 candidates that were checked and rejected are listed with reasons and sources in `data/excluded.json`. Five examples:
+
+| Candidate | Why it was not included | Page checked |
+| --- | --- | --- |
+| Arthroklinik Augsburg | Mentions only bone density | [Link](https://arthro-klinik.de/knochendichtemessung-dxa/) |
+| Uniklinik Köln, Radiologie | Body composition only as a feature of the device, not as a service | [Link](https://radiologie.uk-koeln.de/institut/geraeteausstattung/knochendichtemessung-dexa/) |
+| Sport Longevity, München | Measures with a weak electric current (BIA), not DEXA | [Link](https://www.sport-longevity.de/unsere-diagnostik-angebote/bodykomposition/) |
+| Charité, Zentrum für Muskel- und Knochenforschung, Berlin | Only in studies, not for self-payers | [Link](https://zmk.charite.de/leistungen/diagnostik_der_koerperzusammensetzung/) |
+| Labor Dr. Riegel, München | Self-pay offer found only in a directory, not confirmed by the provider | [Link](https://www.labguide.de/labore/muenchen) |
+
+For more information about the approach, see [VORGEHEN.en.md](VORGEHEN.en.md).
 
 ### What came out of it
 
@@ -71,25 +89,30 @@ Research and code were created with AI (Claude). More in [VORGEHEN.en.md](VORGEH
 
 ### Daily check
 
-A GitHub workflow (`.github/workflows/daily-check.yml`) fetches all sources every morning, without a server of its own. It can also be started by hand: tab **Actions**, **Tägliche Prüfung**, **Run workflow**. The result is stored in `data/checks.json` and shown in the app.
+A GitHub workflow (`.github/workflows/daily-check.yml`) fetches all sources every morning and keeps the map up to date, without a server of its own. It can also be started by hand: tab **Actions**, **Tägliche Prüfung**, **Run workflow**. The result is stored in `data/checks.json` and shown in the app.
 
 - **"Geprüft am" (checked on):** date of the content check. The workflow does not change it.
 - **"Quelle automatisch bestätigt am" (source confirmed automatically on):** the page is reachable and still mentions the service, and for networks also the postal code of the location. Prices and opening hours are not checked.
 
-Sources with problems are listed in the log of the run. They keep their last date until a person takes a look, because some websites block automatic requests.
+| Change | What happens automatically |
+| --- | --- |
+| New, changed or removed location at Mein Direktlabor | It is applied, because the official list is the proof. If more than three are missing at once, the script changes nothing. |
+| A provider's source has not been confirmed for 14 days | The app hides it. It stays in the data and appears again as soon as the source is confirmed. |
+| New DEXA provider or another lab | Nothing. A person has to check whether the service really fits. |
+
+Sources with problems are listed in the log of the run. The 14 days leave time to take a look, because some websites block automatic requests or are briefly unavailable.
 
 ### Limits
 
 - The list is not complete. The main gaps are blood labs in Austria outside Vienna, and western and southern Switzerland.
-- A spot check in five cities found no new DEXA providers, but does not prove that the list is complete ([details](VORGEHEN.en.md#spot-check-was-anything-missed)).
 - Websites were checked, but nobody was called.
-- 38 blood labs are documented through the location list of Mein Direktlabor, and 16 Swiss collection points through the one of Vitalcheck (`method: "network_list"`).
+- The 54 blood labs from the two networks were confirmed through their location lists, not checked one by one. They are marked in the data (`method: "network_list"`).
 - Opening hours are stored for 29 of the 107 providers. The others do not publish any on the pages checked, or have not been checked yet. In that case the app refers to the website.
 - Four DEXA providers give no information about self-pay. They are set to `unclear`.
 
 ## Scaling to more regions
 
-`scripts/scrape_direktlabor.py` reads the location list of a nationwide lab network, compares it with the existing data, geocodes new locations and reports changed or removed ones. Suggestions are saved in `data/candidates.json`. A person adds them, so that no unchecked entry reaches the map.
+`scripts/scrape_direktlabor.py` reads the location list of a nationwide lab network, compares it with the existing data, geocodes new locations and reports changed or removed ones. Suggestions are saved in `data/candidates.json`. With `--apply`, as in the daily check, they are applied directly.
 
 ```
 python scripts/scrape_direktlabor.py

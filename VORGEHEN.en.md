@@ -42,23 +42,6 @@ At least one region was required. The start was Bavaria plus Tyrol, with 18 prov
 | A later check found a price at FitExpert that was missing in the data, and a source link that was not specific enough for a practice in Cologne | Both corrected |
 | The map stayed empty when `index.html` was opened directly | Added a clear message with the correct link |
 
-### Spot check: was anything missed?
-
-At my request, Claude searched five cities again for DEXA body composition on 29 December 2026 and only compared the results with the list afterwards.
-
-| City | Valid providers found | Already in the list |
-| --- | --- | --- |
-| Munich | 0 | 0 |
-| Cologne | 2 | 2 |
-| Leipzig | 0 | 0 |
-| Vienna | 5 | 5 |
-| Zurich | 2 | 2 |
-| **Total** | **9** | **9** |
-
-- **No new provider** was added. Three other results did not meet the rules. For example, a studio in Munich was listed in a directory under "DEXA/Body Scan", but according to its description it measures with a weak electric current (BIA).
-- **Limits:** the spot check covers only five cities and no blood tests. It did not find one Zurich provider from the list (FitExpert). It is a good sign, but not proof of completeness.
-- **Next step:** check all cities in the three countries with more than 100,000 inhabitants using the same search terms, and log every search.
-
 ## 5. The role of AI
 
 Claude did the research, code and documentation according to my instructions. I tested the application locally, ran the scraper against the real website (38 locations, no differences), published the project and questioned unclear points.
