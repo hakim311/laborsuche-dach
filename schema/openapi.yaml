@@ -1,0 +1,77 @@
+openapi: 3.1.0
+info:
+  title: Laborsuche DACH API
+  version: 1.0.0
+  description: Entwurf. Liefert dieselben Objekte wie data/providers.json.
+servers:
+  - url: https://api.example.com/v1
+paths:
+  /providers:
+    get:
+      operationId: listProviders
+      summary: Anbieter suchen und filtern
+      parameters:
+        - { name: category, in: query, description: Kategorie-ID, schema: { type: string }, example: dexa }
+        - { name: service, in: query, description: Leistungs-ID, schema: { type: string }, example: body_composition }
+        - { name: country, in: query, schema: { enum: [DE, AT, CH] } }
+        - { name: selfPay, in: query, schema: { enum: ["yes", "no", unclear] } }
+        - { name: q, in: query, description: "Name, Ort oder PLZ", schema: { type: string } }
+        - { name: bbox, in: query, description: "Kartenausschnitt: west,south,east,north", schema: { type: string }, example: "16.1,48.1,16.6,48.4" }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200, default: 50 } }
+        - { name: cursor, in: query, description: nextCursor der vorigen Antwort, schema: { type: string } }
+      responses:
+        "200":
+          description: Trefferliste
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, nextCursor]
+                properties:
+                  data: { type: array, items: { $ref: "dataset.schema.json#/$defs/Provider" } }
+                  nextCursor: { type: [string, "null"] }
+        "400": { $ref: "#/components/responses/Error" }
+  /providers/{id}:
+    get:
+      operationId: getProvider
+      summary: Einzelnen Anbieter laden
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string }, example: dexa-graz-kai }
+      responses:
+        "200":
+          description: Anbieter
+          content:
+            application/json:
+              schema: { $ref: "dataset.schema.json#/$defs/Provider" }
+        "404": { $ref: "#/components/responses/Error" }
+  /categories:
+    get:
+      operationId: listCategories
+      summary: Kategorien mit ihren Leistungen
+      responses:
+        "200":
+          description: Kategorien und Leistungen
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [categories, services]
+                properties:
+                  categories: { type: array, items: { $ref: "dataset.schema.json#/$defs/Category" } }
+                  services: { type: array, items: { $ref: "dataset.schema.json#/$defs/Service" } }
+components:
+  responses:
+    Error:
+      description: Fehler
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [error]
+            properties:
+              error:
+                type: object
+                required: [code, message]
+                properties:
+                  code: { type: string, example: not_found }
+                  message: { type: string }

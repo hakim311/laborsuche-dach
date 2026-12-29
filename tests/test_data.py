@@ -1,0 +1,73 @@
+import copy
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from recheck import missing_services
+from scrape_direktlabor import compare, parse
+from validate import validate
+
+DATASET = json.loads((ROOT / "data/providers.json").read_text(encoding="utf-8"))
+HTML = (ROOT / "tests/fixtures/direktlabor.html").read_text(encoding="utf-8")
+
+
+class ValidateTest(unittest.TestCase):
+    def errors_after(self, change):
+        data = copy.deepcopy(DATASET)
+        change(data)
+        return " ".join(validate(data))
+
+    def test_dataset_is_valid(self):
+        self.assertEqual(validate(DATASET), [])
+
+    def test_rejects_dexa_with_bone_density_only(self):
+        def change(data):
+            provider = next(p for p in data["providers"] if "bone_density" in p["services"])
+            provider.update(services=["bone_density"], prices=[])
+        self.assertIn("DEXA ohne Body Composition", self.errors_after(change))
+
+    def test_rejects_duplicate_address(self):
+        def change(data):
+            data["providers"].append({**data["providers"][-1], "id": "kopie"})
+            data["meta"]["count"] += 1
+        self.assertIn("doppelte Adresse", self.errors_after(change))
+
+    def test_new_category_needs_only_data(self):
+        def change(data):
+            data["categories"].append({"id": "vo2max", "label": "VO2max", "color": "#7a5a00", "shape": "diamond"})
+            data["services"].append({"id": "vo2max_test", "category": "vo2max", "label": "VO2max-Test"})
+        self.assertEqual(self.errors_after(change), "")
+
+
+class ScraperTest(unittest.TestCase):
+    def test_parses_difficult_entries(self):
+        locations = {x["name"]: x for x in parse(HTML)}
+        self.assertEqual(len(locations), 7)
+        self.assertEqual(locations["Mein Direktlabor Klipphausen"]["zip"], "01665")
+        self.assertEqual(locations["Bioscientia Berlin-Tiergarten"]["street"], "Lützowstr. 24-26")
+        self.assertEqual(locations["Bioscientia Berlin-Tiergarten"]["phone"], "+493048526136")
+        self.assertEqual(locations["Bioscientia Labor Jena"]["phone"], "+493641401320")
+        self.assertEqual(locations["Mein Direktlabor Sylt"]["phone"], "+4946518899777")
+
+    def test_recognizes_known_locations_despite_spelling(self):
+        new, changed, _ = compare(parse(HTML), DATASET["providers"])
+        self.assertEqual((new, changed), ([], []))
+
+    def test_reports_new_location(self):
+        others = [p for p in DATASET["providers"] if p["address"]["city"] != "Jena"]
+        new, _, _ = compare(parse(HTML), others)
+        self.assertEqual([x["city"] for x in new], ["Jena"])
+
+
+class RecheckTest(unittest.TestCase):
+    def test_flags_page_that_only_mentions_bone_density(self):
+        html = "<p>Knochendichtemessung mit DXA</p>"
+        self.assertEqual(missing_services(html, ["body_composition", "bone_density"]), ["body_composition"])
+
+
+if __name__ == "__main__":
+    unittest.main()

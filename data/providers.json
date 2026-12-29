@@ -1,0 +1,4201 @@
+{
+  "meta": {
+    "schemaVersion": "1.0",
+    "updatedAt": "2026-12-29",
+    "count": 107
+  },
+  "categories": [
+    {
+      "id": "dexa",
+      "label": "DEXA",
+      "color": "#14637a",
+      "shape": "square",
+      "notice": "DEXA ist eine Röntgenuntersuchung. In Deutschland und der Schweiz braucht sie einen medizinischen Grund, reine Fitness-Messungen sind nicht zulässig. Kläre das vor dem Termin mit der Praxis."
+    },
+    {
+      "id": "blood",
+      "label": "Blutlabor",
+      "color": "#b3283d",
+      "shape": "circle"
+    }
+  ],
+  "services": [
+    {
+      "id": "body_composition",
+      "category": "dexa",
+      "label": "DEXA Body Composition"
+    },
+    {
+      "id": "bone_density",
+      "category": "dexa",
+      "label": "Knochendichte"
+    },
+    {
+      "id": "blood_test_self_pay",
+      "category": "blood",
+      "label": "Bluttest für Selbstzahler"
+    }
+  ],
+  "providers": [
+    {
+      "id": "dexa-nuernberg-endokrinologie",
+      "name": "Praxis für Endokrinologie Nürnberg",
+      "categories": [
+        "dexa"
+      ],
+      "services": [
+        "body_composition"
+      ],
+      "address": {
+        "street": "Karolinenstraße 1",
+        "zip": "90402",
+        "city": "Nürnberg",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 49.4510373,
+        "lng": 11.0754654,
+        "precision": "street"
+      },
+      "contact": {
+        "phone": "+49 911 23605-0",
+        "website": "https://hormone-nbg.de/"
+      },
+      "selfPay": "unclear",
+      "withoutReferral": null,
+      "indicationRequired": true,
+      "prices": [],
+      "note": "DXA-Messung von Fett und fettfreier Masse ist beschrieben. Preis und Selbstzahler-Regelung stehen nicht auf der Website, bitte vorher anrufen.",
+      "verification": {
+        "source": "https://hormone-nbg.de/body-composition/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "dexa-koessen-chaimowicz",
+      "name": "Ordination Dr. Max Chaimowicz",
+      "categories": [
+        "dexa"
+      ],
+      "services": [
+        "body_composition"
+      ],
+      "address": {
+        "street": "Alleestraße 32",
+        "zip": "6345",
+        "city": "Kössen",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 47.6655009,
+        "lng": 12.403929,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+43 5375 20004",
+        "website": "https://www.chaimowicz.at/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": null,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "body_composition"
+          ],
+          "label": "DXA Bodyscan",
+          "amount": 89.0,
+          "currency": "EUR"
+        }
+      ],
+      "note": "Privatleistung. Eine anschließende Beratung wird separat verrechnet.",
+      "verification": {
+        "source": "https://www.chaimowicz.at/dxa-bodyscan/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "dexa-innsbruck-nonfractura",
+      "name": "Nonfractura",
+      "categories": [
+        "dexa"
+      ],
+      "services": [
+        "body_composition",
+        "bone_density"
+      ],
+      "address": {
+        "street": "Brunecker Straße 2e",
+        "zip": "6020",
+        "city": "Innsbruck",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 47.2662683,
+        "lng": 11.400837,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+43 512 584658-46",
+        "website": "https://www.nonfractura.at/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "body_composition"
+          ],
+          "label": "Bodyscan, privat",
+          "amount": 110.0,
+          "currency": "EUR"
+        },
+        {
+          "services": [
+            "bone_density"
+          ],
+          "label": "Knochendichte mit TBS",
+          "amount": 135.0,
+          "currency": "EUR"
+        }
+      ],
+      "note": "Für Privatpatienten ist keine Überweisung nötig. Beim Termin ausdrücklich nach dem Bodyscan fragen.",
+      "verification": {
+        "source": "https://www.nonfractura.at/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "dexa-innsbruck-radiologie",
+      "name": "Radiologie Innsbruck (Medicent)",
+      "categories": [
+        "dexa"
+      ],
+      "services": [
+        "body_composition",
+        "bone_density"
+      ],
+      "address": {
+        "street": "Innrain 143",
+        "zip": "6020",
+        "city": "Innsbruck",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 47.2560683,
+        "lng": 11.3774184,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+43 512 312888",
+        "website": "https://radiologieinnsbruck.at/"
+      },
+      "selfPay": "unclear",
+      "withoutReferral": null,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "DEXA-Körperzusammensetzungsanalyse ist beschrieben, auch zur Trainingskontrolle. Preis und Selbstzahler-Regelung dafür bitte erfragen.",
+      "verification": {
+        "source": "https://radiologieinnsbruck.at/untersuchung/knochendichtemessung/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "dexa-koeln-veedel",
+      "name": "Orthopädie em Veedel",
+      "categories": [
+        "dexa"
+      ],
+      "services": [
+        "body_composition",
+        "bone_density"
+      ],
+      "address": {
+        "street": "Dürener Straße 199-203",
+        "zip": "50931",
+        "city": "Köln",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 50.930037,
+        "lng": 6.913981,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://orthopaedie-em-veedel.de/"
+      },
+      "selfPay": "unclear",
+      "withoutReferral": null,
+      "indicationRequired": true,
+      "prices": [],
+      "note": "Körperzusammensetzung per DEXA ist als eigene Leistung beschrieben. Preis und Selbstzahler-Regelung bitte erfragen.",
+      "verification": {
+        "source": "https://orthopaedie-em-veedel.de/koerperzusammensetzungsanalyse/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "dexa-koeln-widdersdorf",
+      "name": "Orthopädie Köln Widdersdorf",
+      "categories": [
+        "dexa"
+      ],
+      "services": [
+        "body_composition",
+        "bone_density"
+      ],
+      "address": {
+        "street": "Hauptstraße 44",
+        "zip": "50859",
+        "city": "Köln",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 50.965055,
+        "lng": 6.833061,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 221 96025888",
+        "website": "https://orthopaedie-koeln-widdersdorf.de/"
+      },
+      "selfPay": "unclear",
+      "withoutReferral": null,
+      "indicationRequired": true,
+      "prices": [],
+      "note": "Nennt Knochendichte- und Körperzusammensetzungsmessung. Preis und Selbstzahler-Regelung bitte erfragen.",
+      "verification": {
+        "source": "https://orthopaedie-koeln-widdersdorf.de/category/diagnostik/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "dexa-wien-hietzing",
+      "name": "Diagnosezentrum Hietzing",
+      "categories": [
+        "dexa"
+      ],
+      "services": [
+        "body_composition",
+        "bone_density"
+      ],
+      "address": {
+        "street": "Hietzinger Kai 131",
+        "zip": "1130",
+        "city": "Wien",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 48.191014,
+        "lng": 16.28171,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+43 1 8046225",
+        "website": "https://www.dzh.at/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": null,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "body_composition"
+          ],
+          "label": "Körperfett- und Muskelmessung",
+          "amount": 100.0,
+          "currency": "EUR"
+        }
+      ],
+      "note": "Privatleistung.",
+      "verification": {
+        "source": "https://www.dzh.at/knochendichte",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "dexa-wien-med22",
+      "name": "Diagnosezentrum med22",
+      "categories": [
+        "dexa"
+      ],
+      "services": [
+        "body_composition",
+        "bone_density"
+      ],
+      "address": {
+        "street": "Stadlauer Straße 62",
+        "zip": "1220",
+        "city": "Wien",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 48.230889,
+        "lng": 16.45792,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+43 1 2022434",
+        "website": "https://www.dzmed22.at/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": null,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "body_composition"
+          ],
+          "label": "Ganzkörpermessung",
+          "amount": 90.0,
+          "currency": "EUR"
+        }
+      ],
+      "note": "Privatleistung, ab 20 Jahren.",
+      "verification": {
+        "source": "https://www.dzmed22.at/page/knochendichte",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "dexa-wien-meidling",
+      "name": "Diagnosezentrum Meidling (Diagnostikum)",
+      "categories": [
+        "dexa"
+      ],
+      "services": [
+        "body_composition",
+        "bone_density"
+      ],
+      "address": {
+        "street": "Meidlinger Hauptstraße 7-9",
+        "zip": "1120",
+        "city": "Wien",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 48.182296,
+        "lng": 16.33041,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+43 1 8133381",
+        "website": "https://diagnostikum.at/de/locations/diagnosezentrum-meidling/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": null,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "body_composition"
+          ],
+          "label": "DEXA Fettmessung",
+          "amount": 80.0,
+          "currency": "EUR"
+        },
+        {
+          "services": [
+            "body_composition"
+          ],
+          "label": "Paket mit 3 Messungen",
+          "amount": 200.0,
+          "currency": "EUR"
+        }
+      ],
+      "note": null,
+      "verification": {
+        "source": "https://diagnostikum.at/en/service/bone-density-body-fat-measurement-dexa/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "dexa-wien-waehring",
+      "name": "Radiologie Währing",
+      "categories": [
+        "dexa"
+      ],
+      "services": [
+        "body_composition",
+        "bone_density"
+      ],
+      "address": {
+        "street": "Währinger Straße 138",
+        "zip": "1180",
+        "city": "Wien",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 48.227191,
+        "lng": 16.33999,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+43 1 4706862",
+        "website": "https://www.radiologiewaehring.at/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Privatleistung ab 20 Jahren. Preis bitte erfragen.",
+      "verification": {
+        "source": "https://www.radiologiewaehring.at/unsere-leistungen/body-composition-dxa-body-scan/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "dexa-wien-oberdoebling",
+      "name": "Radiologie Oberdöbling",
+      "categories": [
+        "dexa"
+      ],
+      "services": [
+        "body_composition",
+        "bone_density"
+      ],
+      "address": {
+        "street": "Rudolfinergasse 13",
+        "zip": "1190",
+        "city": "Wien",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 48.244235,
+        "lng": 16.347288,
+        "precision": "street"
+      },
+      "contact": {
+        "phone": "+43 1 3698483",
+        "website": "https://www.radiologisch.at/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": null,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Full-Body-Scan als Privatleistung. Preis bitte erfragen.",
+      "verification": {
+        "source": "https://www.radiologisch.at/untersuchungen",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "dexa-tulln-rainer",
+      "name": "Radiologie Dr. Rainer & Partner",
+      "categories": [
+        "dexa"
+      ],
+      "services": [
+        "body_composition"
+      ],
+      "address": {
+        "street": "Langenlebarner Straße 9",
+        "zip": "3430",
+        "city": "Tulln",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 48.33241,
+        "lng": 16.060014,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+43 2272 62448",
+        "website": "https://www.radiologie-rainer.at/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": false,
+      "indicationRequired": true,
+      "prices": [
+        {
+          "services": [
+            "body_composition"
+          ],
+          "label": "Ganzkörperfettmessung",
+          "amount": 100.0,
+          "currency": "EUR"
+        }
+      ],
+      "note": "Gültige Überweisung erforderlich. Barzahlung, ab 20 Jahren.",
+      "verification": {
+        "source": "https://www.radiologie-rainer.at/ganzkoerperfettmessung/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "dexa-graz-kai",
+      "name": "Röntgen am Kai",
+      "categories": [
+        "dexa"
+      ],
+      "services": [
+        "body_composition",
+        "bone_density"
+      ],
+      "address": {
+        "street": "Körösistraße 9",
+        "zip": "8010",
+        "city": "Graz",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 47.078875,
+        "lng": 15.433224,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+43 316 8409050",
+        "website": "https://www.xn--rntgen-am-kai-imb.at/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "body_composition"
+          ],
+          "label": "Körperanalyse",
+          "amount": 70.0,
+          "currency": "EUR"
+        },
+        {
+          "services": [
+            "body_composition"
+          ],
+          "label": "Paket mit 2 Messungen",
+          "amount": 130.0,
+          "currency": "EUR"
+        },
+        {
+          "services": [
+            "body_composition",
+            "bone_density"
+          ],
+          "label": "Mit Knochendichte",
+          "amount": 120.0,
+          "currency": "EUR"
+        }
+      ],
+      "note": "Privatleistung.",
+      "verification": {
+        "source": "https://www.xn--rntgen-am-kai-imb.at/koerperanalyse-graz",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "dexa-graz-suedwest",
+      "name": "Röntgen Graz Südwest",
+      "categories": [
+        "dexa"
+      ],
+      "services": [
+        "body_composition",
+        "bone_density"
+      ],
+      "address": {
+        "street": "Grottenhofstraße 94",
+        "zip": "8052",
+        "city": "Graz",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 47.047042,
+        "lng": 15.394409,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+43 316 251500",
+        "website": "https://www.roentgen-graz.at/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": null,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Ganzkörperfettanalyse als Privatleistung. Preis bitte erfragen.",
+      "verification": {
+        "source": "https://www.roentgen-graz.at/knochendichtemessung",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "dexa-zuerich-vault",
+      "name": "VAULT",
+      "categories": [
+        "dexa"
+      ],
+      "services": [
+        "body_composition"
+      ],
+      "address": {
+        "street": "Brandschenkestrasse 150",
+        "zip": "8002",
+        "city": "Zürich",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 47.364738,
+        "lng": 8.525059,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+41 78 3377377",
+        "website": "https://vaulttraining.ch/de/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": null,
+      "indicationRequired": true,
+      "prices": [
+        {
+          "services": [
+            "body_composition"
+          ],
+          "label": "Scan mit Besprechung",
+          "amount": 235.0,
+          "currency": "CHF"
+        }
+      ],
+      "note": "Ab 18 Jahren. Jeder Scan wird einzeln begründet, nicht für Lifestyle-Zwecke.",
+      "verification": {
+        "source": "https://vaulttraining.ch/de/science-based-body-composition-scan/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "dexa-zuerich-training-diagnostics",
+      "name": "Training & Diagnostics",
+      "categories": [
+        "dexa"
+      ],
+      "services": [
+        "body_composition"
+      ],
+      "address": {
+        "street": "Seebahnstrasse 89",
+        "zip": "8003",
+        "city": "Zürich",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 47.371366,
+        "lng": 8.5225,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+41 43 9287077",
+        "website": "https://www.training-and-diagnostics.ch/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": null,
+      "indicationRequired": true,
+      "prices": [
+        {
+          "services": [
+            "body_composition"
+          ],
+          "label": "DXA-Messung",
+          "amount": 189.0,
+          "currency": "CHF"
+        },
+        {
+          "services": [
+            "body_composition"
+          ],
+          "label": "Folgemessung",
+          "amount": 109.0,
+          "currency": "CHF"
+        }
+      ],
+      "note": "Verweist für Überweisung und Nutzenabwägung an die eigene Ärztin oder den eigenen Arzt.",
+      "verification": {
+        "source": "https://www.training-and-diagnostics.ch/angebote/tests-diagnostik.html",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "dexa-zuerich-fitexpert",
+      "name": "FitExpert",
+      "categories": [
+        "dexa"
+      ],
+      "services": [
+        "body_composition"
+      ],
+      "address": {
+        "street": "Zürichbergstrasse 20",
+        "zip": "8032",
+        "city": "Zürich",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 47.373307,
+        "lng": 8.553039,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://fitexpert.ch/de/home/"
+      },
+      "selfPay": "unclear",
+      "withoutReferral": null,
+      "indicationRequired": true,
+      "prices": [],
+      "note": "Personal-Training-Anbieter mit DEXA-Scan im Angebot. Preis und Ort der Messung bitte erfragen.",
+      "verification": {
+        "source": "https://fitexpert.ch/de/testing/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "dexa-stans-dexalife",
+      "name": "DexaLife",
+      "categories": [
+        "dexa"
+      ],
+      "services": [
+        "body_composition",
+        "bone_density"
+      ],
+      "address": {
+        "street": "Stansstaderstrasse 39",
+        "zip": "6370",
+        "city": "Stans",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 46.959915,
+        "lng": 8.361788,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+41 77 4667813",
+        "website": "https://www.dexalife.ch/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": null,
+      "indicationRequired": true,
+      "prices": [
+        {
+          "services": [
+            "body_composition"
+          ],
+          "label": "Ganzkörperanalyse",
+          "amount": 190.0,
+          "currency": "CHF"
+        },
+        {
+          "services": [
+            "body_composition",
+            "bone_density"
+          ],
+          "label": "Mit Knochendichte",
+          "amount": 290.0,
+          "currency": "CHF"
+        }
+      ],
+      "note": "Indikationscheck auf der Website. Fünf Stufen am Eingang, kein Lift.",
+      "verification": {
+        "source": "https://www.dexalife.ch/ganzkoerpermessung",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-becker-marienplatz",
+      "name": "Labor Becker München Marienplatz",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Marienplatz 18",
+        "zip": "80331",
+        "city": "München",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 48.1367882,
+        "lng": 11.5762343,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 89 450917-0",
+        "website": "https://www.labor-becker.de/termin-marienplatz"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Vitamin-D-Check-up",
+          "amount": 25.65,
+          "currency": "EUR"
+        },
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Stoffwechsel/Herzrisiko-Check-up",
+          "amount": 122.18,
+          "currency": "EUR"
+        }
+      ],
+      "note": "Buchung für Selbstzahler online über Becker Care. Die Telefonnummer ist die Zentrale.",
+      "verification": {
+        "source": "https://www.labor-becker.de/termin",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-becker-solln",
+      "name": "Labor Becker München Solln",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Diefenbachstraße 45",
+        "zip": "81479",
+        "city": "München",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 48.0769106,
+        "lng": 11.5192896,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 89 450917-0",
+        "website": "https://www.labor-becker.de/termin-solln"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Vitamin-D-Check-up",
+          "amount": 25.65,
+          "currency": "EUR"
+        },
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Stoffwechsel/Herzrisiko-Check-up",
+          "amount": 122.18,
+          "currency": "EUR"
+        }
+      ],
+      "note": "Buchung für Selbstzahler online über Becker Care. Die Telefonnummer ist die Zentrale.",
+      "verification": {
+        "source": "https://www.labor-becker.de/termin",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-becker-ramersdorf",
+      "name": "Labor Becker München Ramersdorf",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Führichstraße 70",
+        "zip": "81671",
+        "city": "München",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 48.1164783,
+        "lng": 11.6144617,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 89 450917-0",
+        "website": "https://www.labor-becker.de/termin-ramersdorf"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Vitamin-D-Check-up",
+          "amount": 25.65,
+          "currency": "EUR"
+        },
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Stoffwechsel/Herzrisiko-Check-up",
+          "amount": 122.18,
+          "currency": "EUR"
+        }
+      ],
+      "note": "Buchung für Selbstzahler online über Becker Care. Die Telefonnummer ist die Zentrale.",
+      "verification": {
+        "source": "https://www.labor-becker.de/termin",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-becker-landshut",
+      "name": "Labor Becker Landshut",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Neustadt 532",
+        "zip": "84028",
+        "city": "Landshut",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 48.5374231,
+        "lng": 12.1546301,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 89 450917-0",
+        "website": "https://www.labor-becker.de/termin-landshut"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Vitamin-D-Check-up",
+          "amount": 25.65,
+          "currency": "EUR"
+        },
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Stoffwechsel/Herzrisiko-Check-up",
+          "amount": 122.18,
+          "currency": "EUR"
+        }
+      ],
+      "note": "Buchung für Selbstzahler online über Becker Care. Die Telefonnummer ist die Zentrale.",
+      "verification": {
+        "source": "https://www.labor-becker.de/termin",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-becker-memmingen",
+      "name": "Labor Becker Memmingen",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Kalchstraße 12",
+        "zip": "87700",
+        "city": "Memmingen",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 47.986389,
+        "lng": 10.1830774,
+        "precision": "street"
+      },
+      "contact": {
+        "phone": "+49 89 450917-0",
+        "website": "https://www.labor-becker.de/termin-memmingen"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Vitamin-D-Check-up",
+          "amount": 25.65,
+          "currency": "EUR"
+        },
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Stoffwechsel/Herzrisiko-Check-up",
+          "amount": 122.18,
+          "currency": "EUR"
+        }
+      ],
+      "note": "Buchung für Selbstzahler online über Becker Care. Die Telefonnummer ist die Zentrale.",
+      "verification": {
+        "source": "https://www.labor-becker.de/termin",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-becker-bamberg",
+      "name": "Labor Becker Bamberg",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Heinrichstraße 1",
+        "zip": "96047",
+        "city": "Bamberg",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 49.8951467,
+        "lng": 10.8918307,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 89 450917-0",
+        "website": "https://www.labor-becker.de/termin-bamberg"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Vitamin-D-Check-up",
+          "amount": 25.65,
+          "currency": "EUR"
+        },
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Stoffwechsel/Herzrisiko-Check-up",
+          "amount": 122.18,
+          "currency": "EUR"
+        }
+      ],
+      "note": "Buchung für Selbstzahler online über Becker Care. Die Telefonnummer ist die Zentrale.",
+      "verification": {
+        "source": "https://www.labor-becker.de/termin",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-direktlabor-muenchen",
+      "name": "Mein Direktlabor München (Labor Staber)",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Paul-Wassermann-Straße 1",
+        "zip": "81829",
+        "city": "München",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 48.1374683,
+        "lng": 11.6856422,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 89 630238-980",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Vom 24.12.2026 bis 08.01.2027 geschlossen. Abrechnung nach GOÄ.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-nuernberg",
+      "name": "Mein Direktlabor Nürnberg (Labor Staber)",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Deutschherrnstraße 15-19",
+        "zip": "90429",
+        "city": "Nürnberg",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 49.4539213,
+        "lng": 11.0639464,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 911 9447-076",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Zugang über den Hof, Gebäudeteil D. Abrechnung nach GOÄ.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-bayreuth",
+      "name": "Mein Direktlabor Bayreuth (Labor Staber)",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Karl-Marx-Straße 7A",
+        "zip": "95444",
+        "city": "Bayreuth",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 49.9500954,
+        "lng": 11.5752803,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 921 5072045-66",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "1. Stock, nur über eine Treppe erreichbar. Abrechnung nach GOÄ.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-karlstadt",
+      "name": "Mein Direktlabor Karlstadt",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Gemündener Straße 15-17",
+        "zip": "97753",
+        "city": "Karlstadt",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 49.9670674,
+        "lng": 9.7667113,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 9353 9829703",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-wuerzburg",
+      "name": "Mein Direktlabor Würzburg",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Grombühlstraße 12",
+        "zip": "97080",
+        "city": "Würzburg",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 49.8016915,
+        "lng": 9.9422218,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 931 2090100",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-augsburg",
+      "name": "Labor Augsburg (Mein Direktlabor)",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "August-Wessels-Straße 5",
+        "zip": "86154",
+        "city": "Augsburg",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 48.3858332,
+        "lng": 10.8720686,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 821 4201-0",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Großes Blutbild",
+          "amount": 5.36,
+          "currency": "EUR"
+        },
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Blutentnahme, ab",
+          "amount": 4.2,
+          "currency": "EUR"
+        }
+      ],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-medicover-tal",
+      "name": "Medicover Diagnostics München",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Tal 12",
+        "zip": "80331",
+        "city": "München",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 48.135968,
+        "lng": 11.5785034,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://www.medicover-diagnostics.de/service/blutentnahme-in-martinsried-bei-muenchen-medicover-diagnostics"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Terminbuchung online über Doctolib. Preise sind nicht veröffentlicht.",
+      "verification": {
+        "source": "https://www.medicover-diagnostics.de/service/blutentnahme-in-martinsried-bei-muenchen-medicover-diagnostics",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-medicover-martinsried",
+      "name": "Medicover Diagnostics Martinsried",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Lochhamer Straße 29",
+        "zip": "82152",
+        "city": "Martinsried",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 48.1123845,
+        "lng": 11.4516701,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://www.medicover-diagnostics.de/service/blutentnahme-in-martinsried-bei-muenchen-medicover-diagnostics"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Terminbuchung online über Doctolib. Preise sind nicht veröffentlicht.",
+      "verification": {
+        "source": "https://www.medicover-diagnostics.de/service/blutentnahme-in-martinsried-bei-muenchen-medicover-diagnostics",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-01",
+      "name": "Mein Direktlabor Sylt",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Dr.-Nicolas-Straße 3",
+        "zip": "25980",
+        "city": "Westerland",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 54.910463,
+        "lng": 8.300307,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 4651 8899-777",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-02",
+      "name": "Mein Direktlabor Kiel",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Lise-Meitner-Straße 25-29",
+        "zip": "24223",
+        "city": "Schwentinental",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 54.291659,
+        "lng": 10.229947,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 431 21838-66",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-03",
+      "name": "Mein Direktlabor Lübeck",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Sandstraße 25-27",
+        "zip": "23552",
+        "city": "Lübeck",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 53.864748,
+        "lng": 10.685402,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 451 290486-0",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-04",
+      "name": "Mein Direktlabor Nord",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Essener Straße 110",
+        "zip": "22419",
+        "city": "Hamburg",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 53.675406,
+        "lng": 10.000764,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 40 53805-888",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-05",
+      "name": "Labor Stephansplatz",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Stephansplatz 3",
+        "zip": "20354",
+        "city": "Hamburg",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 53.557864,
+        "lng": 9.988383,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 40 76696-700",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-06",
+      "name": "LADR Dr. Kramer & Kollegen",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Lauenburger Straße 67",
+        "zip": "21502",
+        "city": "Geesthacht",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 53.434724,
+        "lng": 10.383456,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 4152 8030",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-07",
+      "name": "Labor Oldenburg",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Koppelstraße 1",
+        "zip": "26135",
+        "city": "Oldenburg",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 53.135226,
+        "lng": 8.217788,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 441 36140-833",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-08",
+      "name": "Mein Direktlabor Scheeßel",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Am Meyerhof 7",
+        "zip": "27383",
+        "city": "Scheeßel",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 53.168491,
+        "lng": 9.480016,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 4263 985978-0",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-09",
+      "name": "Labor Bremen",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Louis-Leitz-Straße 2",
+        "zip": "28355",
+        "city": "Bremen",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 53.084069,
+        "lng": 8.909467,
+        "precision": "street"
+      },
+      "contact": {
+        "phone": "+49 421 2072-0",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-10",
+      "name": "Labor Celle",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Neumarkt 1",
+        "zip": "29221",
+        "city": "Celle",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 52.626451,
+        "lng": 10.079782,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 5141 9256-38",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-11",
+      "name": "Bioscientia Berlin-Marzahn",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Mehrower Allee 22",
+        "zip": "12687",
+        "city": "Berlin",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 52.555459,
+        "lng": 13.561302,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 30 48526-128",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-12",
+      "name": "Bioscientia Berlin-Tiergarten",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Lützowstraße 24-26",
+        "zip": "10785",
+        "city": "Berlin",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 52.503644,
+        "lng": 13.365004,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 30 485261-36",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-13",
+      "name": "Bioscientia Berlin-Spandau",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Siemensdamm 50",
+        "zip": "13629",
+        "city": "Berlin",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 52.535037,
+        "lng": 13.274254,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 30 48526208",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-14",
+      "name": "Labor 28",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Mecklenburgische Straße 28",
+        "zip": "14197",
+        "city": "Berlin",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 52.478212,
+        "lng": 13.308234,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 30 82093-0",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-15",
+      "name": "MVZ LADR Recklinghausen",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Berghäuser Straße 295",
+        "zip": "45659",
+        "city": "Recklinghausen",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 51.594544,
+        "lng": 7.229693,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 2361 3000-0",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-16",
+      "name": "Medizinische Laboratorien Düsseldorf",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Nordstraße 44",
+        "zip": "40477",
+        "city": "Düsseldorf",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 51.237779,
+        "lng": 6.779167,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 211 4978-0",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-17",
+      "name": "Mein Direktlabor Köln",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Hauptstraße 71-73",
+        "zip": "50996",
+        "city": "Köln",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 50.893292,
+        "lng": 6.995205,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 221 93555673",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-18",
+      "name": "Mein Direktlabor Klipphausen",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Bremer Straße 9",
+        "zip": "01665",
+        "city": "Klipphausen",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 51.063093,
+        "lng": 13.518704,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 35204 635-0",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-19",
+      "name": "Mein Direktlabor Dresden",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Georg-Palitzsch-Straße 12",
+        "zip": "01239",
+        "city": "Dresden",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 51.00407,
+        "lng": 13.792868,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 371 83650-2110",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-20",
+      "name": "Bioscientia Labor Jena",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Löbstedter Straße 93",
+        "zip": "07749",
+        "city": "Jena",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 50.945883,
+        "lng": 11.608661,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 3641 401320",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-21",
+      "name": "Bioscientia Labor Gotha",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Huttenstraße 7",
+        "zip": "99867",
+        "city": "Gotha",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 50.951287,
+        "lng": 10.707517,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 3641 401412",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-22",
+      "name": "Bioscientia Labor Mittelhessen",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Rudolf-Diesel-Straße 4",
+        "zip": "35394",
+        "city": "Gießen",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 50.590786,
+        "lng": 8.717888,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 641 30021-0",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-23",
+      "name": "Bioscientia Labor Fulda",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Gerloser Weg 20",
+        "zip": "36039",
+        "city": "Fulda",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 50.561587,
+        "lng": 9.674804,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 661 952729-22",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-24",
+      "name": "Mein Direktlabor Wiesbaden",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Langgasse 24",
+        "zip": "65183",
+        "city": "Wiesbaden",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 50.08391,
+        "lng": 8.239535,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 611 2908699-0",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-25",
+      "name": "Mein Direktlabor Plauen",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Röntgenstraße 2b",
+        "zip": "08529",
+        "city": "Plauen",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 50.490454,
+        "lng": 12.15563,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 371 83650-3210",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-26",
+      "name": "Bioscientia Labor Mainz",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Wallstraße 3-5",
+        "zip": "55122",
+        "city": "Mainz",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 50.000124,
+        "lng": 8.256575,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 6131 57608-60",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-27",
+      "name": "Bioscientia Labor Ingelheim",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Konrad-Adenauer-Straße 17",
+        "zip": "55218",
+        "city": "Ingelheim am Rhein",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 49.9821,
+        "lng": 8.049883,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 6132 78174-00",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-28",
+      "name": "Mein Direktlabor bei der WoGe",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Von-Steuben-Straße 17",
+        "zip": "67549",
+        "city": "Worms",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 49.638271,
+        "lng": 8.350139,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 6241 9721314",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-29",
+      "name": "Bioscientia Labor Saar",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Otto-Kaiser-Straße 8a",
+        "zip": "66386",
+        "city": "St. Ingbert",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 49.272866,
+        "lng": 7.142045,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 6894 9550-0",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-30",
+      "name": "Bioscientia Labor Karlsruhe",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Am Rüppurrer Schloß 1",
+        "zip": "76199",
+        "city": "Karlsruhe",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 48.981458,
+        "lng": 8.405112,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 721 6277-550",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-31",
+      "name": "Bioscientia Labor Stuttgart",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Leinfelder Straße 60",
+        "zip": "70771",
+        "city": "Leinfelden-Echterdingen",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 48.691407,
+        "lng": 9.159823,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 711 652243-350",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-direktlabor-de-32",
+      "name": "Bioscientia Labor Freiburg",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Berliner Allee 2",
+        "zip": "79110",
+        "city": "Freiburg",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 48.008087,
+        "lng": 7.829589,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 761 40006-580",
+        "website": "https://www.meindirektlabor.de/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Abrechnung nach GOÄ. Preise können je Standort abweichen.",
+      "verification": {
+        "source": "https://www.meindirektlabor.de/standorte/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-hamburg-heidrich",
+      "name": "Labor Dr. Heidrich & Kollegen",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Klinikweg 23",
+        "zip": "22081",
+        "city": "Hamburg",
+        "country": "DE"
+      },
+      "coordinates": {
+        "lat": 53.5735,
+        "lng": 10.036074,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+49 40 9707999-0",
+        "website": "https://www.labor-heidrich.de/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Blutentnahme ohne Termin, Mo bis Fr.",
+      "verification": {
+        "source": "https://www.labor-heidrich.de/fuer-patienten/faq/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-labors-at-1020",
+      "name": "labors.at Wien 2",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Praterstraße 22",
+        "zip": "1020",
+        "city": "Wien",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 48.213664,
+        "lng": 16.383281,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+43 1 26053-0",
+        "website": "https://www.labors.at/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Ohne Überweisung gilt der Privattarif laut Analysenverzeichnis.",
+      "verification": {
+        "source": "https://www.labors.at/faq/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-labors-at-1100",
+      "name": "labors.at Wien 10",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Favoritenstraße 80",
+        "zip": "1100",
+        "city": "Wien",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 48.182928,
+        "lng": 16.374382,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+43 1 26053-0",
+        "website": "https://www.labors.at/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Ohne Überweisung gilt der Privattarif laut Analysenverzeichnis.",
+      "verification": {
+        "source": "https://www.labors.at/faq/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-labors-at-1110",
+      "name": "labors.at Wien 11",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Simmeringer Hauptstraße 147",
+        "zip": "1110",
+        "city": "Wien",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 48.171062,
+        "lng": 16.419823,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+43 1 26053-0",
+        "website": "https://www.labors.at/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Ohne Überweisung gilt der Privattarif laut Analysenverzeichnis.",
+      "verification": {
+        "source": "https://www.labors.at/faq/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-labors-at-1120",
+      "name": "labors.at Wien 12",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Meidlinger Hauptstraße 7-9",
+        "zip": "1120",
+        "city": "Wien",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 48.182296,
+        "lng": 16.33041,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+43 1 26053-0",
+        "website": "https://www.labors.at/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Ohne Überweisung gilt der Privattarif laut Analysenverzeichnis.",
+      "verification": {
+        "source": "https://www.labors.at/faq/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-labors-at-1130",
+      "name": "labors.at Wien 13",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Hietzinger Kai 131",
+        "zip": "1130",
+        "city": "Wien",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 48.191014,
+        "lng": 16.28171,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+43 1 26053-0",
+        "website": "https://www.labors.at/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Ohne Überweisung gilt der Privattarif laut Analysenverzeichnis.",
+      "verification": {
+        "source": "https://www.labors.at/faq/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-labors-at-1150",
+      "name": "labors.at Wien 15",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Meiselstraße 8",
+        "zip": "1150",
+        "city": "Wien",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 48.197817,
+        "lng": 16.322117,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+43 1 26053-0",
+        "website": "https://www.labors.at/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Ohne Überweisung gilt der Privattarif laut Analysenverzeichnis.",
+      "verification": {
+        "source": "https://www.labors.at/faq/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-labors-at-1200",
+      "name": "labors.at Wien 20",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Leithastraße 19-23",
+        "zip": "1200",
+        "city": "Wien",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 48.238485,
+        "lng": 16.376432,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+43 1 26053-0",
+        "website": "https://www.labors.at/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Ohne Überweisung gilt der Privattarif laut Analysenverzeichnis.",
+      "verification": {
+        "source": "https://www.labors.at/faq/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-labors-at-1210",
+      "name": "labors.at Wien 21",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Kürschnergasse 6B",
+        "zip": "1210",
+        "city": "Wien",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 48.265955,
+        "lng": 16.44909,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+43 1 26053-0",
+        "website": "https://www.labors.at/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Ohne Überweisung gilt der Privattarif laut Analysenverzeichnis.",
+      "verification": {
+        "source": "https://www.labors.at/faq/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-labors-at-1220",
+      "name": "labors.at Wien 22",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Langobardenstraße 103B",
+        "zip": "1220",
+        "city": "Wien",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 48.220006,
+        "lng": 16.464642,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+43 1 26053-0",
+        "website": "https://www.labors.at/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Ohne Überweisung gilt der Privattarif laut Analysenverzeichnis.",
+      "verification": {
+        "source": "https://www.labors.at/faq/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-ihrlabor-1010",
+      "name": "IHR LABOR 1010 Wien",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Dr.-Karl-Lueger-Platz 2",
+        "zip": "1010",
+        "city": "Wien",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 48.207671,
+        "lng": 16.379302,
+        "precision": "street"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://ihrlabor.at/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Private Analysen ohne ärztliche Anordnung. Blutabnahme ohne Termin.",
+      "verification": {
+        "source": "https://ihrlabor.at/faq/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-ihrlabor-1040",
+      "name": "IHR LABOR 1040 Wien",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Operngasse 17-21",
+        "zip": "1040",
+        "city": "Wien",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 48.198081,
+        "lng": 16.366331,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://ihrlabor.at/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Private Analysen ohne ärztliche Anordnung. Blutabnahme ohne Termin.",
+      "verification": {
+        "source": "https://ihrlabor.at/faq/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-ihrlabor-1070",
+      "name": "IHR LABOR 1070 Wien",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Westbahnstraße 6A",
+        "zip": "1070",
+        "city": "Wien",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 48.201916,
+        "lng": 16.347938,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://ihrlabor.at/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Private Analysen ohne ärztliche Anordnung. Blutabnahme ohne Termin.",
+      "verification": {
+        "source": "https://ihrlabor.at/faq/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-ihrlabor-1080",
+      "name": "IHR LABOR 1080 Wien",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Bennogasse 9",
+        "zip": "1080",
+        "city": "Wien",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 48.212637,
+        "lng": 16.342273,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://ihrlabor.at/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Private Analysen ohne ärztliche Anordnung. Blutabnahme ohne Termin.",
+      "verification": {
+        "source": "https://ihrlabor.at/faq/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-ihrlabor-1090",
+      "name": "IHR LABOR 1090 Wien",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Währinger Straße 63",
+        "zip": "1090",
+        "city": "Wien",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 48.223852,
+        "lng": 16.350554,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://ihrlabor.at/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Private Analysen ohne ärztliche Anordnung. Blutabnahme ohne Termin.",
+      "verification": {
+        "source": "https://ihrlabor.at/faq/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-ihrlabor-1100",
+      "name": "IHR LABOR 1100 Wien",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Rotenhofgasse 14",
+        "zip": "1100",
+        "city": "Wien",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 48.174078,
+        "lng": 16.375131,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://ihrlabor.at/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Private Analysen ohne ärztliche Anordnung. Blutabnahme ohne Termin.",
+      "verification": {
+        "source": "https://ihrlabor.at/faq/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-ihrlabor-1140",
+      "name": "IHR LABOR 1140 Wien",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Linzer Straße 71",
+        "zip": "1140",
+        "city": "Wien",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 48.19319,
+        "lng": 16.311208,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://ihrlabor.at/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Private Analysen ohne ärztliche Anordnung. Blutabnahme ohne Termin.",
+      "verification": {
+        "source": "https://ihrlabor.at/faq/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-ihrlabor-1150",
+      "name": "IHR LABOR 1150 Wien",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Gablenzgasse 3",
+        "zip": "1150",
+        "city": "Wien",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 48.204058,
+        "lng": 16.336195,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://ihrlabor.at/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Private Analysen ohne ärztliche Anordnung. Blutabnahme ohne Termin.",
+      "verification": {
+        "source": "https://ihrlabor.at/faq/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-ihrlabor-1220",
+      "name": "IHR LABOR 1220 Wien",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Wagramer Straße 144",
+        "zip": "1220",
+        "city": "Wien",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 48.248987,
+        "lng": 16.443161,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://ihrlabor.at/standorte/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Private Analysen ohne ärztliche Anordnung. Blutabnahme ohne Termin.",
+      "verification": {
+        "source": "https://ihrlabor.at/faq/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-wien-vidotto",
+      "name": "Labor Dr. Claudia Vidotto",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Breitenfurter Straße 372",
+        "zip": "1230",
+        "city": "Wien",
+        "country": "AT"
+      },
+      "coordinates": {
+        "lat": 48.137313,
+        "lng": 16.27834,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+43 1 8691376",
+        "website": "https://www.labor-vidotto.at/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Im Riverside Shopping Center, 1. OG. Ohne Überweisung private Verrechnung.",
+      "verification": {
+        "source": "https://www.labor-vidotto.at/fuer-patienten/blutabnahme/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-vitalcheck-01",
+      "name": "Unilabs See-Spital Horgen",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Asylstrasse 19",
+        "zip": "8810",
+        "city": "Horgen",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 47.262651,
+        "lng": 8.589804,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://www.vitalcheck.ch/de/locations/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Health Checkup Basic",
+          "amount": 219.0,
+          "currency": "CHF"
+        }
+      ],
+      "note": "Entnahmestelle von Vitalcheck. Test zuerst online bei Vitalcheck kaufen, nicht direkt vor Ort.",
+      "verification": {
+        "source": "https://www.vitalcheck.ch/de/locations/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-vitalcheck-02",
+      "name": "Medisyn Winterthur Neuwiesen",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Strickerstrasse 3",
+        "zip": "8400",
+        "city": "Winterthur",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 47.499558,
+        "lng": 8.721077,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://www.vitalcheck.ch/de/locations/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Health Checkup Basic",
+          "amount": 219.0,
+          "currency": "CHF"
+        }
+      ],
+      "note": "Entnahmestelle von Vitalcheck. Test zuerst online bei Vitalcheck kaufen, nicht direkt vor Ort.",
+      "verification": {
+        "source": "https://www.vitalcheck.ch/de/locations/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-vitalcheck-03",
+      "name": "Unilabs Dübendorf",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Ringstrasse 12",
+        "zip": "8600",
+        "city": "Dübendorf",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 47.400079,
+        "lng": 8.605415,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://www.vitalcheck.ch/de/locations/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Health Checkup Basic",
+          "amount": 219.0,
+          "currency": "CHF"
+        }
+      ],
+      "note": "Entnahmestelle von Vitalcheck. Test zuerst online bei Vitalcheck kaufen, nicht direkt vor Ort.",
+      "verification": {
+        "source": "https://www.vitalcheck.ch/de/locations/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-vitalcheck-04",
+      "name": "Unilabs Zürich Sihlcity",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Giesshübelstrasse 15",
+        "zip": "8045",
+        "city": "Zürich",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 47.359647,
+        "lng": 8.523093,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://www.vitalcheck.ch/de/locations/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Health Checkup Basic",
+          "amount": 219.0,
+          "currency": "CHF"
+        }
+      ],
+      "note": "Entnahmestelle von Vitalcheck. Test zuerst online bei Vitalcheck kaufen, nicht direkt vor Ort.",
+      "verification": {
+        "source": "https://www.vitalcheck.ch/de/locations/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-vitalcheck-05",
+      "name": "Medisyn Zürich Stadelhofen",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Gottfried-Keller-Strasse 7",
+        "zip": "8001",
+        "city": "Zürich",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 47.366441,
+        "lng": 8.547436,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://www.vitalcheck.ch/de/locations/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Health Checkup Basic",
+          "amount": 219.0,
+          "currency": "CHF"
+        }
+      ],
+      "note": "Entnahmestelle von Vitalcheck. Test zuerst online bei Vitalcheck kaufen, nicht direkt vor Ort.",
+      "verification": {
+        "source": "https://www.vitalcheck.ch/de/locations/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-vitalcheck-06",
+      "name": "Unilabs Spital Lachen",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Oberdorfstrasse 41",
+        "zip": "8853",
+        "city": "Lachen",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 47.189051,
+        "lng": 8.85927,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://www.vitalcheck.ch/de/locations/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Health Checkup Basic",
+          "amount": 219.0,
+          "currency": "CHF"
+        }
+      ],
+      "note": "Entnahmestelle von Vitalcheck. Test zuerst online bei Vitalcheck kaufen, nicht direkt vor Ort.",
+      "verification": {
+        "source": "https://www.vitalcheck.ch/de/locations/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-vitalcheck-07",
+      "name": "Permanence MedCenter Luzern",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Robert-Zünd-Strasse 2",
+        "zip": "6005",
+        "city": "Luzern",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 47.05005,
+        "lng": 8.311096,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://www.vitalcheck.ch/de/locations/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Health Checkup Basic",
+          "amount": 219.0,
+          "currency": "CHF"
+        }
+      ],
+      "note": "Entnahmestelle von Vitalcheck. Test zuerst online bei Vitalcheck kaufen, nicht direkt vor Ort.",
+      "verification": {
+        "source": "https://www.vitalcheck.ch/de/locations/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-vitalcheck-08",
+      "name": "Bioanalytica St. Anna Luzern",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Zentralstrasse 1",
+        "zip": "6003",
+        "city": "Luzern",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 47.050025,
+        "lng": 8.309774,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://www.vitalcheck.ch/de/locations/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Health Checkup Basic",
+          "amount": 219.0,
+          "currency": "CHF"
+        }
+      ],
+      "note": "Entnahmestelle von Vitalcheck. Test zuerst online bei Vitalcheck kaufen, nicht direkt vor Ort.",
+      "verification": {
+        "source": "https://www.vitalcheck.ch/de/locations/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-vitalcheck-09",
+      "name": "Bioanalytica Zuger Kantonsspital",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Landhausstrasse 11",
+        "zip": "6340",
+        "city": "Baar",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 47.19386,
+        "lng": 8.518059,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://www.vitalcheck.ch/de/locations/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Health Checkup Basic",
+          "amount": 219.0,
+          "currency": "CHF"
+        }
+      ],
+      "note": "Entnahmestelle von Vitalcheck. Test zuerst online bei Vitalcheck kaufen, nicht direkt vor Ort.",
+      "verification": {
+        "source": "https://www.vitalcheck.ch/de/locations/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-vitalcheck-10",
+      "name": "Unilabs Bern Murtenstrasse",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Murtenstrasse 143A",
+        "zip": "3008",
+        "city": "Bern",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 46.949183,
+        "lng": 7.409826,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://www.vitalcheck.ch/de/locations/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Health Checkup Basic",
+          "amount": 219.0,
+          "currency": "CHF"
+        }
+      ],
+      "note": "Entnahmestelle von Vitalcheck. Test zuerst online bei Vitalcheck kaufen, nicht direkt vor Ort.",
+      "verification": {
+        "source": "https://www.vitalcheck.ch/de/locations/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-vitalcheck-11",
+      "name": "Unilabs Regionalspital Langnau",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Dorfbergstrasse 10",
+        "zip": "3550",
+        "city": "Langnau im Emmental",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 46.943342,
+        "lng": 7.786594,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://www.vitalcheck.ch/de/locations/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Health Checkup Basic",
+          "amount": 219.0,
+          "currency": "CHF"
+        }
+      ],
+      "note": "Entnahmestelle von Vitalcheck. Test zuerst online bei Vitalcheck kaufen, nicht direkt vor Ort.",
+      "verification": {
+        "source": "https://www.vitalcheck.ch/de/locations/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-vitalcheck-12",
+      "name": "Bioanalytica Olten",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Industriestrasse 78",
+        "zip": "4600",
+        "city": "Olten",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 47.36092,
+        "lng": 7.912627,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://www.vitalcheck.ch/de/locations/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Health Checkup Basic",
+          "amount": 219.0,
+          "currency": "CHF"
+        }
+      ],
+      "note": "Entnahmestelle von Vitalcheck. Test zuerst online bei Vitalcheck kaufen, nicht direkt vor Ort.",
+      "verification": {
+        "source": "https://www.vitalcheck.ch/de/locations/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-vitalcheck-13",
+      "name": "Dr. Risch Chur",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Belmontstrasse 1",
+        "zip": "7000",
+        "city": "Chur",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 46.861532,
+        "lng": 9.526252,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://www.vitalcheck.ch/de/locations/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Health Checkup Basic",
+          "amount": 219.0,
+          "currency": "CHF"
+        }
+      ],
+      "note": "Entnahmestelle von Vitalcheck. Test zuerst online bei Vitalcheck kaufen, nicht direkt vor Ort.",
+      "verification": {
+        "source": "https://www.vitalcheck.ch/de/locations/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-vitalcheck-14",
+      "name": "Dr. Risch Schaffhausen",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Mühlentalstrasse 28",
+        "zip": "8200",
+        "city": "Schaffhausen",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 47.700815,
+        "lng": 8.63021,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://www.vitalcheck.ch/de/locations/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Health Checkup Basic",
+          "amount": 219.0,
+          "currency": "CHF"
+        }
+      ],
+      "note": "Entnahmestelle von Vitalcheck. Test zuerst online bei Vitalcheck kaufen, nicht direkt vor Ort.",
+      "verification": {
+        "source": "https://www.vitalcheck.ch/de/locations/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-vitalcheck-15",
+      "name": "Unilabs RIMED St. Gallen Silberturm",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Rorschacherstrasse 150",
+        "zip": "9000",
+        "city": "St. Gallen",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 47.430918,
+        "lng": 9.394689,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://www.vitalcheck.ch/de/locations/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Health Checkup Basic",
+          "amount": 219.0,
+          "currency": "CHF"
+        }
+      ],
+      "note": "Entnahmestelle von Vitalcheck. Test zuerst online bei Vitalcheck kaufen, nicht direkt vor Ort.",
+      "verification": {
+        "source": "https://www.vitalcheck.ch/de/locations/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-vitalcheck-16",
+      "name": "Medisyn Schmerzklinik Basel",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Hirschgässlein 11-15",
+        "zip": "4010",
+        "city": "Basel",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 47.551105,
+        "lng": 7.593304,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": null,
+        "website": "https://www.vitalcheck.ch/de/locations/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [
+        {
+          "services": [
+            "blood_test_self_pay"
+          ],
+          "label": "Health Checkup Basic",
+          "amount": 219.0,
+          "currency": "CHF"
+        }
+      ],
+      "note": "Entnahmestelle von Vitalcheck. Test zuerst online bei Vitalcheck kaufen, nicht direkt vor Ort.",
+      "verification": {
+        "source": "https://www.vitalcheck.ch/de/locations/",
+        "checkedAt": "2026-12-29",
+        "method": "network_list"
+      }
+    },
+    {
+      "id": "blut-walkin-albisriederplatz",
+      "name": "Walk-in Labor Albisriederplatz",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Albisriederstrasse 5",
+        "zip": "8003",
+        "city": "Zürich",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 47.377906,
+        "lng": 8.509562,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+41 44 5152808",
+        "website": "https://walkin-labor.ch/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Mit oder ohne Termin. Auch samstags.",
+      "verification": {
+        "source": "https://walkin-labor.ch/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-walkin-zollhaus",
+      "name": "Walk-in Labor Zollhaus",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Zollstrasse 115",
+        "zip": "8005",
+        "city": "Zürich",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 47.381392,
+        "lng": 8.530409,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+41 44 5152800",
+        "website": "https://walkin-labor.ch/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Online-Termin bevorzugt. Auch samstags.",
+      "verification": {
+        "source": "https://walkin-labor.ch/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-dropin-greifengasse",
+      "name": "drop in lab Greifengasse",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Greifengasse 18",
+        "zip": "4058",
+        "city": "Basel",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 47.561004,
+        "lng": 7.59196,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+41 61 5117010",
+        "website": "https://dropinlab.ch/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Nur für Selbstzahler. 5. Stock, auch samstags.",
+      "verification": {
+        "source": "https://dropinlab.ch/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-dropin-markthalle",
+      "name": "drop in lab Markthalle",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Viaduktstrasse 12",
+        "zip": "4051",
+        "city": "Basel",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 47.548988,
+        "lng": 7.586663,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+41 61 5117012",
+        "website": "https://dropinlab.ch/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Nur für Selbstzahler.",
+      "verification": {
+        "source": "https://dropinlab.ch/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-labtogo-zuerich",
+      "name": "LAB TO GO (Analytica)",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Falkenstrasse 14",
+        "zip": "8008",
+        "city": "Zürich",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 47.364913,
+        "lng": 8.547794,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+41 44 2505000",
+        "website": "https://labtogo.ch/"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Beim Bahnhof Stadelhofen. Auch samstags.",
+      "verification": {
+        "source": "https://labtogo.ch/bluttests/",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-sviz-zuerich",
+      "name": "Labor sviz. Zürich",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Seidengasse 17",
+        "zip": "8001",
+        "city": "Zürich",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 47.375433,
+        "lng": 8.537002,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+41 41 5525515",
+        "website": "https://www.laborsviz.ch/de/fuer-selbstzahler-zurich"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Nur mit Termin. 1. Stock.",
+      "verification": {
+        "source": "https://www.laborsviz.ch/de/fuer-selbstzahler-zurich",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    },
+    {
+      "id": "blut-sviz-zug",
+      "name": "Labor sviz. Zug",
+      "categories": [
+        "blood"
+      ],
+      "services": [
+        "blood_test_self_pay"
+      ],
+      "address": {
+        "street": "Oberallmendstrasse 20A",
+        "zip": "6300",
+        "city": "Zug",
+        "country": "CH"
+      },
+      "coordinates": {
+        "lat": 47.181769,
+        "lng": 8.523988,
+        "precision": "address"
+      },
+      "contact": {
+        "phone": "+41 41 5525515",
+        "website": "https://www.laborsviz.ch/de/fuer-selbstzahler-zug"
+      },
+      "selfPay": "yes",
+      "withoutReferral": true,
+      "indicationRequired": false,
+      "prices": [],
+      "note": "Nur mit Termin. 4. Stock, Kartenzahlung.",
+      "verification": {
+        "source": "https://www.laborsviz.ch/de/fuer-selbstzahler-zug",
+        "checkedAt": "2026-12-29",
+        "method": "website"
+      }
+    }
+  ]
+}

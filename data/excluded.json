@@ -1,0 +1,67 @@
+[
+  {
+    "name": "Hormonzentrum & Metabolikum, Regensburg",
+    "reason": "Website nennt nur Knochendichtemessung (DXA), keine Body Composition.",
+    "source": "https://hormonzentrum-bayern.de/knochendichtemessung-dxa/"
+  },
+  {
+    "name": "Arthroklinik Augsburg",
+    "reason": "Website nennt nur Knochendichtemessung (DXA), keine Body Composition.",
+    "source": "https://arthro-klinik.de/knochendichtemessung-dxa/"
+  },
+  {
+    "name": "DIE RADIOLOGIE Rosenheim",
+    "reason": "Verzeichnis führt sie unter DEXA & Körperanalyse, beschreibt aber nur Knochendichte. Nicht beim Anbieter bestätigt.",
+    "source": "https://www.bio-revolution.eu/longevity-finder/die-radiologie-rosenheim/"
+  },
+  {
+    "name": "Sport Longevity, München",
+    "reason": "Körperzusammensetzung per Bioimpedanz (BIA) und Ultraschall, kein DEXA.",
+    "source": "https://www.sport-longevity.de/unsere-diagnostik-angebote/bodykomposition/"
+  },
+  {
+    "name": "Adipositaszentrum Nürnberg",
+    "reason": "3D-Bodyscan, kein DEXA.",
+    "source": "https://www.weight-doctors.com/obesity-centre/nuremberg/body-analysis/"
+  },
+  {
+    "name": "Cureal, München",
+    "reason": "Suchtreffer bewirbt Blutabnahme ohne Überweisung für 29 €. Die Seite leitete am 29.12.2026 auf Allgemeinmedizin um, das Angebot war dort nicht mehr zu finden.",
+    "source": "https://www.cureal.de/labordiagnostik"
+  },
+  {
+    "name": "Labor Dr. Riegel, München",
+    "reason": "Selbstzahler-Angebot nur in einem Drittverzeichnis gefunden, nicht beim Anbieter bestätigt.",
+    "source": "https://www.labguide.de/labore/muenchen"
+  },
+  {
+    "name": "Charité, Zentrum für Muskel- und Knochenforschung, Berlin",
+    "reason": "DXA-Körperzusammensetzung nur in Studien, ausdrücklich nicht für Selbstzahler.",
+    "source": "https://zmk.charite.de/leistungen/diagnostik_der_koerperzusammensetzung/"
+  },
+  {
+    "name": "Radiologie Sachsenhausen, Frankfurt",
+    "reason": "Nennt Body Composition nur als Möglichkeit des Geräts, nicht als buchbare Leistung.",
+    "source": "https://www.radiologie-sachsenhausen.de/leistungsspektrum/dxa-knochendichtemessung/"
+  },
+  {
+    "name": "Uniklinik Köln, Radiologie",
+    "reason": "Nennt Körperzusammensetzung nur als Funktion des Geräts, nicht als buchbare Leistung.",
+    "source": "https://radiologie.uk-koeln.de/institut/geraeteausstattung/knochendichtemessung-dexa/"
+  },
+  {
+    "name": "Orthopädie und Unfallchirurgie Golzheim, Düsseldorf",
+    "reason": "Seitenbeschreibung wirbt mit Körperfettmessung, der Text beschreibt nur Knochendichte.",
+    "source": "https://www.ou-golzheim.com/dexa-scan/"
+  },
+  {
+    "name": "Longevity Center Zürich",
+    "reason": "DEXA nur über Partner und Verzeichnisse gefunden, nicht auf der eigenen Website geprüft.",
+    "source": "https://eatbyalex.com/products/body-composition-dexa-scan"
+  },
+  {
+    "name": "Labor Berlin, 3D-Körperanalyse",
+    "reason": "3D-Scan ohne Röntgen, kein DEXA.",
+    "source": "https://mein.laborberlin.com/services/3d-korperanalyse/"
+  }
+]
