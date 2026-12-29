@@ -98,17 +98,21 @@ A GitHub workflow (`.github/workflows/daily-check.yml`) fetches all sources ever
 | --- | --- |
 | New, changed or removed location at Mein Direktlabor | It is applied, because the official list is the proof. If more than three are missing at once, the script changes nothing. |
 | A provider's source has not been confirmed for 14 days | The app hides it. It stays in the data and appears again as soon as the source is confirmed. |
-| New DEXA provider or another lab | Nothing. A person has to check whether the service really fits. |
+| New DEXA provider or another lab | Nothing. A person has to check whether the service really fits. A program only finds words: Uniklinik Köln, for example, mentions body composition only as a feature of the device. |
 
 Sources with problems are listed in the log of the run. The 14 days leave time to take a look, because some websites block automatic requests or are briefly unavailable.
 
 ### Limits
 
-- The list is not complete. The main gaps are blood labs in Austria outside Vienna, and western and southern Switzerland.
-- Websites were checked, but nobody was called.
-- The 54 blood labs from the two networks were confirmed through their location lists, not checked one by one. They are marked in the data (`method: "network_list"`).
-- Opening hours are stored for 29 of the 107 providers. The others do not publish any on the pages checked, or have not been checked yet. In that case the app refers to the website.
-- Four DEXA providers give no information about self-pay. They are set to `unclear`.
+The data has been checked, but it is not perfect. This overview shows what can be relied on and where to look more closely.
+
+| Limit | Why it is like this | How it is handled |
+| --- | --- | --- |
+| The list is not complete. The main gaps are blood labs in Austria outside Vienna, and western and southern Switzerland. | A few checked entries are more useful than many unchecked ones. | The gaps are known and are the next step. |
+| Some details may be wrong or out of date, especially prices and opening hours. | Websites were checked, but nobody was called. | Every entry names its source, and the app advises calling first. |
+| 54 blood labs were not checked one by one. | They belong to two networks and were confirmed through their official location lists. | They are marked in the data (`method: "network_list"`). |
+| Opening hours are available for only 29 of the 107 providers. | The others do not publish any on the pages checked, or have not been checked yet. | The app refers to the website instead of guessing. |
+| For four DEXA providers it is unclear whether clients can pay themselves. | The website does not say. | They are set to `unclear`, and the app shows "bitte erfragen" (please ask). |
 
 ## Scaling to more regions
 
@@ -190,8 +194,9 @@ A provider (the texts in the data are in German):
 
 1. Call all DEXA practices and ask about body composition, the required medical reason and the self-pay price.
 2. Close the regional gaps (see Limits).
-3. Point "Fehler melden" (report an error) to a company email address (`REPORT_EMAIL` in `app.js`). For now the link opens a GitHub issue, for which clients need an account.
-4. For live use, choose a tile provider with a contract or Google Maps, because the OSM servers are only meant for light use. What Google Maps requires is described in [VORGEHEN.en.md](VORGEHEN.en.md#6-open-questions-for-you).
+3. Let an AI suggest new providers: it reads the website and explains whether the service fits. A person approves every suggestion before it goes on the map.
+4. Point "Fehler melden" (report an error) to a company email address (`REPORT_EMAIL` in `app.js`). For now the link opens a GitHub issue, for which clients need an account.
+5. For live use, choose a tile provider with a contract or Google Maps, because the OSM servers are only meant for light use. What Google Maps requires is described in [VORGEHEN.en.md](VORGEHEN.en.md#6-open-questions-for-you).
 
 ## Project structure
 
