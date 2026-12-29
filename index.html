@@ -14,6 +14,7 @@
   <header>
     <h1>Laborsuche</h1>
     <p>Geprüfte Anbieter für DEXA Body Composition und Bluttests in Deutschland, Österreich und der Schweiz.</p>
+    <button id="guide-open" type="button">So funktioniert’s</button>
   </header>
 
   <form id="filters" role="search">
@@ -47,6 +48,18 @@
   <ul id="results"></ul>
 </aside>
 <main id="map" aria-label="Karte der Anbieter"></main>
+<dialog id="guide" aria-labelledby="guide-title">
+  <h2 id="guide-title">So findest du deinen Anbieter</h2>
+  <ol>
+    <li><b>Untersuchung wählen.</b> DEXA misst Körperfett und Muskelmasse. Beim Bluttest gehst du ohne Überweisung direkt ins Labor.</li>
+    <li><b>Ort eingeben.</b> Suche nach Stadt oder PLZ, oder sortiere die Liste nach Entfernung.</li>
+    <li><b>Anbieter anklicken.</b> In der Liste oder auf der Karte. Du siehst Adresse, Kontakt und, falls veröffentlicht, den Preis.</li>
+    <li><b>Vorher anrufen.</b> Frag nach Termin und Preis. Bei DEXA auch, ob du einen medizinischen Grund brauchst.</li>
+  </ol>
+  <p id="legend"></p>
+  <p>Ein Kreis mit Zahl fasst mehrere Anbieter zusammen. Klicke darauf, um sie einzeln zu sehen.</p>
+  <form method="dialog"><button autofocus>Los geht’s</button></form>
+</dialog>
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/leaflet.markercluster.js"></script>
 <script src="app.js"></script>

@@ -1,6 +1,13 @@
 # Laborsuche DACH
 
-Interaktive Karte für zwei Untersuchungen: DEXA Body Composition Scan und Blutuntersuchung als Selbstzahler ohne Überweisung.
+[English version](README.en.md)
+
+Interaktive Karte, auf der Coaching-Kunden Anbieter für zwei Untersuchungen finden:
+
+- **DEXA Body Composition Scan:** misst Körperfett und Muskelmasse, nicht nur Knochendichte. Je nach Anbieter ist eine Überweisung oder ein medizinischer Grund nötig.
+- **Bluttest für Selbstzahler:** ohne Überweisung direkt im Labor.
+
+[Karte öffnen](https://hakim311.github.io/laborsuche-dach/) | [Vorgehen und Überlegungen](VORGEHEN.md)
 
 **Stand 29.12.2026:** 107 Anbieter in Deutschland, Österreich und der Schweiz.
 
@@ -43,7 +50,7 @@ python -m unittest discover -s tests
 
 13 geprüfte und verworfene Kandidaten stehen mit Begründung in `data/excluded.json`.
 
-Recherche und Code sind mit Unterstützung von KI (Claude) entstanden.
+Recherche und Code sind mit KI (Claude) entstanden. Mehr dazu in [VORGEHEN.md](VORGEHEN.md#5-rolle-der-ki).
 
 ### Was dabei herauskam
 
@@ -54,9 +61,10 @@ Recherche und Code sind mit Unterstützung von KI (Claude) entstanden.
 ### Grenzen
 
 - Die Liste ist nicht vollständig. Lücken gibt es vor allem bei Blutlaboren in Österreich außerhalb Wiens und in der West- und Südschweiz.
+- Eine Stichprobe in fünf Städten fand keine neuen DEXA-Anbieter, beweist aber keine Vollständigkeit ([Details](VORGEHEN.md#stichprobe-wurde-etwas-übersehen)).
 - Geprüft wurden Websites, es wurde nicht angerufen.
 - 38 Blutlabore sind über die Standortliste von Mein Direktlabor belegt, 16 Schweizer Entnahmestellen über die von Vitalcheck (`method: "network_list"`).
-- Bei fünf DEXA-Anbietern fehlen Angaben zu Selbstzahlern. Sie stehen auf `unclear`.
+- Bei vier DEXA-Anbietern fehlen Angaben zu Selbstzahlern. Sie stehen auf `unclear`.
 
 ## Auf weitere Regionen skalieren
 
@@ -140,12 +148,14 @@ Ein Anbieter:
 3. `recheck.py` monatlich automatisch laufen lassen.
 4. Kunden veraltete Einträge direkt auf der Karte melden lassen.
 5. PLZ-Suche mit Umkreis, unabhängig vom eigenen Standort.
-6. Für den Produktivbetrieb einen Kachel-Anbieter mit Vertrag nutzen, da die OSM-Server nur für geringe Last gedacht sind.
+6. Für den Produktivbetrieb einen Kachel-Anbieter mit Vertrag oder Google Maps nutzen, da die OSM-Server nur für geringe Last gedacht sind. Was Google Maps voraussetzt, steht in [VORGEHEN.md](VORGEHEN.md#6-offene-fragen-an-euch).
 
 ## Projektstruktur
 
 ```
 index.html, styles.css, app.js   Karte
+VORGEHEN.md                      Überlegungen, Probleme, Rolle der KI
+README.en.md, VORGEHEN.en.md     Englische Fassungen
 data/                            Anbieter, verworfene Kandidaten, Ländergrenzen
 schema/                          JSON-Schema und API-Entwurf
 scripts/                         Scraper, Geokodierung, Validierung, Quellenprüfung

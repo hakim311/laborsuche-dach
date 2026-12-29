@@ -1,0 +1,172 @@
+# Laborsuche DACH (lab finder)
+
+[Deutsche Version](README.md)
+
+An interactive map where coaching clients can find providers for two examinations:
+
+- **DEXA body composition scan:** measures body fat and muscle mass, not only bone density. Depending on the provider, a referral or a medical reason is required.
+- **Self-pay blood test:** directly at the lab, without a referral.
+
+[Open the map](https://hakim311.github.io/laborsuche-dach/) | [Approach and reasoning](VORGEHEN.en.md)
+
+The app itself is in German.
+
+**As of 29 December 2026:** 107 providers in Germany, Austria and Switzerland.
+
+| | DE | AT | CH | Total |
+| --- | --- | --- | --- | --- |
+| DEXA body composition | 3 | 11 | 4 | 18 |
+| Self-pay blood test | 47 | 19 | 23 | 89 |
+
+## Run it locally
+
+With Python, no installation needed:
+
+```
+python -m http.server 8000
+```
+
+With Docker:
+
+```
+docker build -t laborsuche .
+docker run --rm -p 8000:80 laborsuche
+```
+
+Then open http://localhost:8000. The map tiles need an internet connection. Without them, the app shows simplified country borders.
+
+For scripts and tests:
+
+```
+pip install -r requirements.txt
+python -m unittest discover -s tests
+```
+
+## How the data was collected
+
+1. **Find candidates:** web search by examination and city, plus directories. Directories only give hints and never count as proof.
+2. **Check with the provider:** a provider is only included if its own website describes the service. For networks, their official list of locations is used.
+3. **Separate body composition from bone density:** the page must offer body fat or body composition by DEXA as a service. Bone density alone, BIA scales, 3D scanners and mere device features are not enough.
+4. **Geocode:** with Nominatim (`scripts/geocode.py`). Five addresses could only be located to the street or square and are marked as such (`precision: "street"`).
+5. **Check automatically:** `scripts/validate.py` checks the schema, postal codes, coordinates, duplicates and the rule "no DEXA without body composition".
+
+13 candidates that were checked and rejected are listed with reasons in `data/excluded.json`.
+
+Research and code were created with AI (Claude). More in [VORGEHEN.en.md](VORGEHEN.en.md#5-the-role-of-ai).
+
+### What came out of it
+
+- **According to the German Commission on Radiological Protection (SSK), DEXA without a medical reason is not permitted in Germany** ([statement 2015, in German](https://ssk.de/publikationen/2015/dxa)). The Swiss expert commission also sees no justification for lifestyle measurements ([statement 2025, in German](https://www.bag.admin.ch/dam/de/sd-web/phmZxeMtZAJ6/2025-08-12_Stellungnahme%20DEXA-Lifestyle%20Anwendungen.pdf)). This directly affects the offer for coaching clients, so the app shows a notice.
+- This probably explains the distribution: 11 of the 18 DEXA providers are in Austria, only 3 in Germany.
+- Search results are not reliable: a blood test offer in Munich could no longer be found on the live page.
+
+### Limits
+
+- The list is not complete. The main gaps are blood labs in Austria outside Vienna, and western and southern Switzerland.
+- A spot check in five cities found no new DEXA providers, but does not prove that the list is complete ([details](VORGEHEN.en.md#spot-check-was-anything-missed)).
+- Websites were checked, but nobody was called.
+- 38 blood labs are documented through the location list of Mein Direktlabor, and 16 Swiss collection points through the one of Vitalcheck (`method: "network_list"`).
+- Four DEXA providers give no information about self-pay. They are set to `unclear`.
+
+## Scaling to more regions
+
+`scripts/scrape_direktlabor.py` reads the location list of a nationwide lab network, compares it with the existing data, geocodes new locations and reports changed or removed ones. Suggestions are saved in `data/candidates.json`. A person adds them, so that no unchecked entry reaches the map.
+
+```
+python scripts/scrape_direktlabor.py
+python scripts/recheck.py               # are all sources still valid?
+```
+
+Another network needs a new `parse` function, the rest of the process stays the same. The approach suits DEXA less well: there are no central lists, and telling it apart from bone density needs a careful look.
+
+## Decisions
+
+| Decision | Why |
+| --- | --- |
+| HTML, CSS and JavaScript without a framework | One page with a map and filters. No build step, easy to read. |
+| Leaflet with OpenStreetMap | Free, no API key. |
+| JSON file instead of a database | Enough for about 100 entries. Changes can be followed in Git. |
+| Filtering in the browser | All data fits into one request, so filters react instantly. |
+| `unclear` instead of yes or no | Missing information is visible instead of guessed. |
+| Colour and shape per category | Can be told apart without colour vision. |
+| Grouped pins | Many providers in Vienna and Zurich are close together. The ring shows the share of each category. |
+
+## Data model
+
+`data/providers.json` contains metadata, categories, services and providers. The format is defined in `schema/dataset.schema.json` (JSON Schema 2020-12).
+
+```
+meta        schema version, date, count
+categories  id, name, colour, shape, notice      (dexa, blood)
+services    id, name, related category           (body_composition, ...)
+providers   providers, refer to categories and services by id
+```
+
+A provider (the texts in the data are in German):
+
+```json
+{
+  "id": "dexa-graz-kai",
+  "name": "Röntgen am Kai",
+  "categories": ["dexa"],
+  "services": ["body_composition", "bone_density"],
+  "address": { "street": "Körösistraße 9", "zip": "8010", "city": "Graz", "country": "AT" },
+  "coordinates": { "lat": 47.078875, "lng": 15.433224, "precision": "address" },
+  "contact": { "phone": "+43 316 8409050", "website": "https://..." },
+  "selfPay": "yes",
+  "withoutReferral": true,
+  "indicationRequired": false,
+  "prices": [{ "services": ["body_composition"], "label": "Körperanalyse", "amount": 70.0, "currency": "EUR" }],
+  "note": "Privatleistung.",
+  "verification": { "source": "https://...", "checkedAt": "2026-12-29", "method": "website" }
+}
+```
+
+### Design choices
+
+- **Unknown does not mean no.** `selfPay` allows `unclear`, `withoutReferral` allows `null`. Nothing is guessed.
+- **Every entry is documented.** `verification` names the source, date and method. `network_list` means: documented through the location list of a network.
+- **Prices belong to services.** Combined prices name several services.
+- **Postal codes are text,** otherwise the leading zero would be lost (01665 Klipphausen).
+
+### Extending it
+
+- **New category:** add one entry each in `categories` and `services`. The app picks up the filter, colour, shape and notice without code changes.
+- **New field:** first store it under `extensions`. If it proves useful, it becomes an optional field in the schema and `schemaVersion` goes up to 1.1.
+- **Breaking change:** `schemaVersion` 2.0 and a new API path `/v2`.
+
+### API
+
+`schema/openapi.yaml` is a draft (OpenAPI 3.1) and uses the same schemas. There is no server yet.
+
+- `GET /v1/providers?category=dexa&country=AT&bbox=...`
+- `GET /v1/providers/{id}`
+- `GET /v1/categories`
+
+## What I would do with more time
+
+1. Call all DEXA practices and ask about body composition, the required medical reason and the self-pay price.
+2. Close the regional gaps (see Limits).
+3. Run `recheck.py` automatically every month.
+4. Let clients report outdated entries directly on the map.
+5. Add a postal code search with a radius, independent of the user's own location.
+6. For live use, choose a tile provider with a contract or Google Maps, because the OSM servers are only meant for light use. What Google Maps requires is described in [VORGEHEN.en.md](VORGEHEN.en.md#6-open-questions-for-you).
+
+## Project structure
+
+```
+index.html, styles.css, app.js   map
+VORGEHEN.md                      reasoning, problems, role of AI
+README.en.md, VORGEHEN.en.md     English versions
+data/                            providers, rejected candidates, country borders
+schema/                          JSON schema and API draft
+scripts/                         scraper, geocoding, validation, source check
+tests/                           tests for data, validation and scraper
+vendor/                          Leaflet and Leaflet.markercluster
+```
+
+`scripts/build.py` bundles everything into a single `laborsuche.html` that can be passed on.
+
+## Licences
+
+Map data: © OpenStreetMap contributors (ODbL). Leaflet: BSD-2-Clause. Leaflet.markercluster: MIT. Country borders: Natural Earth (public domain) via world-atlas.

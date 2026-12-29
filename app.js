@@ -96,7 +96,6 @@ function render({ fit = true } = {}) {
   $("#notice").hidden = !notices.length;
   $("#notice").textContent = notices.map((c) => c.notice).join(" ");
 
-
   $("#count").textContent = list.length
     ? `${list.length} Anbieter`
     : "Kein Anbieter passt zu diesen Filtern. Entferne einen Filter oder suche nach einem anderen Ort.";
@@ -130,6 +129,21 @@ function locate() {
     },
     () => { status.textContent = "Standort nicht verfügbar. Suche stattdessen nach Ort oder PLZ."; },
     { timeout: 10000 });
+}
+
+// Die Anleitung erscheint beim ersten Besuch von selbst, danach nur noch über den Button
+function setupGuide() {
+  const guide = $("#guide");
+  $("#legend").innerHTML = state.categories.map((c) =>
+    `<span>${symbol(c.id, "dot")}${escapeHtml(c.label)}</span>`).join("");
+  $("#guide-open").addEventListener("click", () => guide.showModal());
+  // Klick neben das Fenster schließt es
+  guide.addEventListener("click", (event) => { if (event.target === guide) guide.close(); });
+  try {
+    if (localStorage.getItem("guideSeen")) return;
+    localStorage.setItem("guideSeen", "1");
+  } catch { /* Speicher gesperrt: Anleitung erscheint bei jedem Besuch */ }
+  guide.showModal();
 }
 
 async function load(path, embedded) {
@@ -182,10 +196,14 @@ async function start() {
     if (!button) return;
     const marker = state.markers.get(button.dataset.id);
     map.setView(marker.getLatLng(), Math.max(map.getZoom(), 13), { animate: false });
-    cluster.zoomToShowLayer(marker, () => marker.openPopup());
+    const open = () => cluster.zoomToShowLayer(marker, () => marker.openPopup());
+    open();
+    // Bei mehreren Anbietern an einer Adresse schließt der Zoom das Popup wieder
+    if (!marker.isPopupOpen()) open();
     if (matchMedia("(max-width: 760px)").matches) $("#map").scrollIntoView();
   });
   render();
+  setupGuide();
 }
 
 start().catch((error) => {
