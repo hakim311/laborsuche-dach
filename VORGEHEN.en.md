@@ -21,9 +21,9 @@ This led to what the app should do beyond the task:
 | Can I go there today? | Today's opening hours, where the provider publishes them |
 | What do I do if something is wrong? | "Fehler melden" (report an error) for every provider, because checked data goes out of date |
 
-## 2. Start small, then expand
+## 2. The same rules for all regions
 
-At least one region was required. The start was Bavaria plus Tyrol, with 18 providers. Only when the process worked was the rest of Germany, Austria and Switzerland added, with the same rules for every entry.
+At least one region was required. The list covers Germany, Austria and Switzerland, and every entry follows the same rules. That way, more regions can be added without lowering the quality.
 
 ## 3. When in doubt, leave it out
 
