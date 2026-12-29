@@ -42,9 +42,9 @@ Verlangt war mindestens eine Region. Die Liste umfasst Deutschland, Österreich 
 
 ## 5. Rolle der KI
 
-Recherche, Code und Dokumentation hat Claude nach meinen Vorgaben erstellt. Ich habe die Anwendung lokal getestet, das Projekt veröffentlicht und unklare Stellen hinterfragt. Der Scraper läuft täglich auf GitHub gegen die echte Website (38 Standorte am 29.12.2026).
+Recherche, Code und Dokumentation hat Claude nach meinen Vorgaben erstellt. Ich habe entschieden, was die Anwendung können soll, zum Beispiel die Suche nach dem nächsten Anbieter, die heutigen Öffnungszeiten, das Melden von Fehlern und die tägliche Prüfung. Außerdem habe ich mich für OpenStreetMap statt Google Maps entschieden, die Anwendung lokal getestet, das Projekt veröffentlicht und unklare Stellen hinterfragt.
 
-KI-Ergebnisse können falsch sein. Deshalb hat jeder Eintrag eine Quelle und ein Prüfdatum, und Skripte prüfen die Daten automatisch.
+KI-Ergebnisse können falsch sein. Deshalb hat jeder Eintrag eine Quelle und ein Prüfdatum. Skripte prüfen täglich das Format und die Quellen, ersetzen aber nicht das Urteil eines Menschen.
 
 ## 6. Offene Fragen an euch
 
