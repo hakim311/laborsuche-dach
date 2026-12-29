@@ -36,15 +36,13 @@ Verlangt war mindestens eine Region. Die Liste umfasst Deutschland, Österreich 
 | Problem | Umgang damit |
 | --- | --- |
 | DEXA ohne medizinischen Grund ist in Deutschland laut Strahlenschutzkommission nicht zulässig | Hinweis in der App und eigenes Feld `indicationRequired` |
-| In München ließ sich kein DEXA-Anbieter mit Body Composition belegen | Region erweitert statt Kriterien gelockert |
+| In München ließ sich kein DEXA-Anbieter mit Body Composition belegen | Die Regeln blieben streng, deshalb zeigt die Karte dort keinen |
 | Ein Suchtreffer warb mit einem Bluttest, den die Live-Seite nicht mehr zeigte | Nicht aufgenommen |
-| Die Adresssuche fand für ein Wiener Labor den falschen Platz | Treffer mit der Anfrage verglichen und korrigiert |
-| Eine Nachkontrolle fand bei FitExpert einen Preis, der in den Daten fehlte, und bei einer Kölner Praxis einen zu ungenauen Quellenlink | Beides korrigiert |
-| Beim direkten Öffnen von `index.html` blieb die Karte leer | Verständliche Meldung mit dem richtigen Link ergänzt |
+| Die Adresssuche fand für ein Wiener Labor den falschen Platz | Treffer mit der Adresse verglichen und korrigiert |
 
 ## 5. Rolle der KI
 
-Recherche, Code und Dokumentation hat Claude nach meinen Vorgaben erstellt. Ich habe die Anwendung lokal getestet, den Scraper gegen die echte Website ausgeführt (38 Standorte, keine Abweichung), das Projekt veröffentlicht und unklare Stellen hinterfragt.
+Recherche, Code und Dokumentation hat Claude nach meinen Vorgaben erstellt. Ich habe die Anwendung lokal getestet, das Projekt veröffentlicht und unklare Stellen hinterfragt. Der Scraper läuft täglich auf GitHub gegen die echte Website (38 Standorte am 29.12.2026).
 
 KI-Ergebnisse können falsch sein. Deshalb hat jeder Eintrag eine Quelle und ein Prüfdatum, und Skripte prüfen die Daten automatisch.
 
