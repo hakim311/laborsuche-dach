@@ -210,8 +210,9 @@ A provider (the texts in the data are in German):
    - **Code collects:** scripts read official registers and the location lists of lab networks, and filter the websites by keywords.
    - **AI checks:** it judges whether the service really fits and names the sentence that proves it.
    - **A person decides:** they approve the result before it goes on the map.
-4. Point "Fehler melden" (report an error) to a company email address (`REPORT_EMAIL` in `app.js`). For now the link opens a GitHub issue, for which clients need an account.
-5. For live use, choose a tile provider with a contract or Google Maps, because the OSM servers are only meant for light use. What Google Maps requires is described in [VORGEHEN.en.md](VORGEHEN.en.md#6-open-questions-for-you).
+4. Add a filter "I have no medical reason". It hides DEXA practices that require one, so that clients do not call there for nothing. The field it needs, `indicationRequired`, already exists.
+5. Point "Fehler melden" (report an error) to a company email address (`REPORT_EMAIL` in `app.js`). For now the link opens a GitHub issue, for which clients need an account.
+6. For live use, choose a tile provider with a contract or Google Maps, because the OSM servers are only meant for light use. What Google Maps requires is described in [VORGEHEN.en.md](VORGEHEN.en.md#6-open-questions-for-you).
 
 ## Project structure
 
