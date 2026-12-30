@@ -190,6 +190,7 @@ A provider (the texts in the data are in German):
 - **New category:** add one entry each in `categories` and `services`. The app picks up the filter, colour, shape and notice without code changes.
 - **New field:** first store it under `extensions`. Opening hours are stored this way (`extensions.openingHours`, with their own source). If it proves useful, it becomes an optional field in the schema and `schemaVersion` goes up to 1.1.
 - **Breaking change:** `schemaVersion` 2.0 and a new API path `/v2`.
+- **Moving to a database:** the file has a fixed structure and unique ids, so it can be imported with a small script. If an API returns the same format, only the address the app loads the data from has to change.
 
 ### API
 
@@ -205,7 +206,10 @@ A provider (the texts in the data are in German):
 2. Close the known gaps in blood labs (see [Limits](#limits)):
    - **Search city by city:** Graz, Linz, Salzburg and Innsbruck, and Geneva, Lausanne and Lugano. The map does not show a blood lab there yet.
    - **Search in the local language:** French in Geneva and Lausanne ("prise de sang sans ordonnance"), Italian in Lugano. German search terms hardly find these labs.
-3. Improve the search with a fixed search plan: an AI works through a list of cities, languages and search terms and records every city, even without a result. This makes gaps visible right away. A person approves every new provider before it goes on the map.
+3. Improve the search in three steps. A fixed list of cities and languages shows what is still missing.
+   - **Code collects:** scripts read official registers and the location lists of lab networks, and filter the websites by keywords.
+   - **AI checks:** it judges whether the service really fits and names the sentence that proves it.
+   - **A person decides:** they approve the result before it goes on the map.
 4. Point "Fehler melden" (report an error) to a company email address (`REPORT_EMAIL` in `app.js`). For now the link opens a GitHub issue, for which clients need an account.
 5. For live use, choose a tile provider with a contract or Google Maps, because the OSM servers are only meant for light use. What Google Maps requires is described in [VORGEHEN.en.md](VORGEHEN.en.md#6-open-questions-for-you).
 
