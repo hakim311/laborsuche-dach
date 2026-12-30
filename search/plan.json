@@ -1,0 +1,27 @@
+{
+  "terms": {
+    "blood": {
+      "de": ["Bluttest Selbstzahler ohne Überweisung", "Blutabnahme privat Labor"],
+      "fr": ["prise de sang sans ordonnance", "bilan sanguin sans ordonnance"],
+      "it": ["analisi del sangue senza ricetta", "prelievo del sangue senza prescrizione"]
+    },
+    "dexa": {
+      "de": ["DEXA Body Composition", "DXA Körperzusammensetzung Körperfett"],
+      "fr": ["DEXA composition corporelle"],
+      "it": ["DEXA composizione corporea"]
+    }
+  },
+  "cities": {
+    "DE": {
+      "de": ["Berlin", "Hamburg", "München", "Köln", "Frankfurt am Main", "Stuttgart", "Düsseldorf", "Leipzig", "Dortmund", "Essen", "Bremen", "Dresden", "Hannover", "Nürnberg"]
+    },
+    "AT": {
+      "de": ["Wien", "Graz", "Linz", "Salzburg", "Innsbruck", "Klagenfurt", "St. Pölten", "Bregenz", "Eisenstadt"]
+    },
+    "CH": {
+      "de": ["Zürich", "Basel", "Bern", "Luzern", "St. Gallen", "Winterthur"],
+      "fr": ["Genève", "Lausanne", "Neuchâtel", "Fribourg", "Sion"],
+      "it": ["Lugano", "Bellinzona", "Locarno"]
+    }
+  }
+}
