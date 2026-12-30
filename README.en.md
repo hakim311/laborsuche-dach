@@ -202,7 +202,9 @@ A provider (the texts in the data are in German):
 ## What I would do with more time
 
 1. Call all DEXA practices and ask about body composition, the required medical reason and the self-pay price.
-2. Close the regional gaps (see Limits).
+2. Close the known gaps in blood labs (see [Limits](#limits)):
+   - **Search city by city:** Graz, Linz, Salzburg and Innsbruck, and Geneva, Lausanne and Lugano. The map does not show a blood lab there yet.
+   - **Search in the local language:** French in Geneva and Lausanne ("prise de sang sans ordonnance"), Italian in Lugano. German search terms hardly find these labs.
 3. Let an AI suggest new providers: it reads the website and explains whether the service fits. A person approves every suggestion before it goes on the map.
 4. Point "Fehler melden" (report an error) to a company email address (`REPORT_EMAIL` in `app.js`). For now the link opens a GitHub issue, for which clients need an account.
 5. For live use, choose a tile provider with a contract or Google Maps, because the OSM servers are only meant for light use. What Google Maps requires is described in [VORGEHEN.en.md](VORGEHEN.en.md#6-open-questions-for-you).
