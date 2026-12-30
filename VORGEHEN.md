@@ -48,7 +48,7 @@ KI-Ergebnisse können falsch sein. Deshalb hat jeder Eintrag eine Quelle und ein
 
 ## 6. Offene Fragen an euch
 
-1. Wie geht ihr damit um, dass DEXA in Deutschland eine medizinische Indikation braucht?
+1. Wie geht ihr damit um, dass DEXA in Deutschland eine medizinische Indikation braucht? Hilfreich wäre zum Beispiel ein Filter für Kunden ohne medizinischen Grund.
 2. Sollen Anbieter mit ungeklärter Selbstzahler-Regelung sichtbar bleiben oder erst nach einem Anruf erscheinen?
 3. Welche Regionen sind für eure Kunden am wichtigsten?
 4. Soll die Karte bei OpenStreetMap bleiben oder auf Google Maps umgestellt werden? OpenStreetMap braucht kein Konto. Für Google Maps bräuchte ich von euch ein Google-Cloud-Konto mit Abrechnung, einen auf eure Website beschränkten API-Schlüssel, die erwarteten Besucherzahlen, ein Kostenlimit und eine Entscheidung zum Datenschutz. Anbieterdaten, Filter und Pins könnten gleich bleiben.
