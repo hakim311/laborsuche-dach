@@ -1,0 +1,17 @@
+[
+  {"date": "2026-12-30", "category": "blood", "city": "Graz", "candidates": [
+    {"name": "Lorenz & Petek", "status": "open", "note": "Nur in einer fremden Preisliste gefunden"}]},
+  {"date": "2026-12-30", "category": "blood", "city": "Linz", "candidates": [
+    {"name": "myLab", "status": "open", "source": "https://www.my-lab.at/fuer-patientinnen/"},
+    {"name": "Labor Hamwi", "status": "open", "source": "https://www.labor-hamwi.at/leistungen-fuer-patientinnen/faq/"}]},
+  {"date": "2026-12-30", "category": "blood", "city": "Salzburg", "candidates": [
+    {"name": "Medilab", "status": "open", "source": "https://www.medilab.at/termin/", "note": "Selbstzahler noch unklar"}]},
+  {"date": "2026-12-30", "category": "blood", "city": "Innsbruck", "candidates": []},
+  {"date": "2026-12-30", "category": "blood", "city": "Genève", "candidates": [
+    {"name": "Labology Meyrin", "status": "open", "source": "https://fr.labology.ch/blood-test-geneva"},
+    {"name": "Unilabs", "status": "open", "source": "https://unilabs.ch/fr/patients/patient/bilans-de-sante", "note": "Nur ausgewählte Zentren"}]},
+  {"date": "2026-12-30", "category": "blood", "city": "Lausanne", "candidates": [
+    {"name": "Clinique de La Source", "status": "open", "source": "https://www.lasource.ch/specialites-de-la-clinique/centres-et-prestations/laboratoires-danalyses-medicales", "note": "Verlangt offenbar ein Rezept"}]},
+  {"date": "2026-12-30", "category": "blood", "city": "Lugano", "candidates": [
+    {"name": "Risch Ticino", "status": "open", "note": "Nur in einem Verzeichnis gefunden"}]}
+]
