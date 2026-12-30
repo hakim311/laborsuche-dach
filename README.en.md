@@ -134,19 +134,6 @@ python scripts/scrape_direktlabor.py    # find new, changed and closed labs
 python scripts/recheck.py               # check whether all sources are still valid
 ```
 
-### Searching with a fixed plan
-
-An AI can miss something in a search without anyone noticing. For example, blood labs in the French and Italian parts of Switzerland are still missing. A fixed search plan makes such gaps visible:
-
-| File | Purpose |
-| --- | --- |
-| `search/plan.json` | Cities, languages and search terms |
-| `search/AGENT.md` | Instructions for the AI (in German): do not skip a city, open the website, save the proof, do not guess |
-| `search/log.json` | Log of all cities searched, even without a result |
-| `scripts/search_report.py` | Evaluation: how many cities have been searched, which are missing and how many results fit |
-
-The log starts on 30 December 2026 and is not complete yet. The earlier search is not included, so the report also lists cities as missing that already have providers on the map.
-
 ## Decisions
 
 | Decision | Why |
@@ -218,7 +205,7 @@ A provider (the texts in the data are in German):
 2. Close the known gaps in blood labs (see [Limits](#limits)):
    - **Search city by city:** Graz, Linz, Salzburg and Innsbruck, and Geneva, Lausanne and Lugano. The map does not show a blood lab there yet.
    - **Search in the local language:** French in Geneva and Lausanne ("prise de sang sans ordonnance"), Italian in Lugano. German search terms hardly find these labs.
-3. Work through the whole [search plan](#searching-with-a-fixed-plan): the AI suggests providers and explains whether the service fits. A person approves every suggestion before it goes on the map.
+3. Improve the search with a fixed search plan: an AI works through a list of cities, languages and search terms and records every city, even without a result. This makes gaps visible right away. A person approves every new provider before it goes on the map.
 4. Point "Fehler melden" (report an error) to a company email address (`REPORT_EMAIL` in `app.js`). For now the link opens a GitHub issue, for which clients need an account.
 5. For live use, choose a tile provider with a contract or Google Maps, because the OSM servers are only meant for light use. What Google Maps requires is described in [VORGEHEN.en.md](VORGEHEN.en.md#6-open-questions-for-you).
 
@@ -231,7 +218,6 @@ README.en.md, VORGEHEN.en.md     English versions
 .github/workflows/               daily check of the sources
 data/                            providers, rejected candidates, country borders
 schema/                          JSON schema and API draft
-search/                          search plan, instructions for the AI, log
 scripts/                         scraper, geocoding, validation, source check
 tests/                           tests for data, validation and scraper
 vendor/                          Leaflet and Leaflet.markercluster
