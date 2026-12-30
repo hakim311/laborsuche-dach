@@ -200,7 +200,9 @@ Ein Anbieter:
 ## Was ich mit mehr Zeit machen würde
 
 1. Alle DEXA-Praxen anrufen und nach Body Composition, nötiger Indikation und Selbstzahler-Preis fragen.
-2. Die regionalen Lücken schließen (siehe Grenzen).
+2. Die bekannten Lücken bei Blutlaboren schließen (siehe [Grenzen](#grenzen)):
+   - **Gezielt nach Städten suchen:** Graz, Linz, Salzburg und Innsbruck sowie Genf, Lausanne und Lugano. Dort zeigt die Karte noch kein Blutlabor.
+   - **In der Landessprache suchen:** in Genf und Lausanne auf Französisch ("prise de sang sans ordonnance"), in Lugano auf Italienisch. Deutsche Suchbegriffe finden diese Labore kaum.
 3. Neue Anbieter von einer KI vorschlagen lassen: Sie liest die Website und begründet, ob die Leistung passt. Ein Mensch gibt jeden Vorschlag frei, bevor er auf die Karte kommt.
 4. "Fehler melden" auf eine E-Mail-Adresse des Unternehmens umstellen (`REPORT_EMAIL` in `app.js`). Bisher öffnet der Link ein GitHub-Issue, dafür brauchen Kunden ein Konto.
 5. Für den Produktivbetrieb einen Kachel-Anbieter mit Vertrag oder Google Maps nutzen, da die OSM-Server nur für geringe Last gedacht sind. Was Google Maps voraussetzt, steht in [VORGEHEN.md](VORGEHEN.md#6-offene-fragen-an-euch).
