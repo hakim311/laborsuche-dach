@@ -48,7 +48,7 @@ AI results can be wrong. That is why every entry has a source and a check date. 
 
 ## 6. Open questions for you
 
-1. How do you deal with the fact that DEXA needs a medical reason in Germany?
+1. How do you deal with the fact that DEXA needs a medical reason in Germany? A filter for clients without a medical reason could help, for example.
 2. Should providers with unclear self-pay rules stay visible, or only appear after a phone call?
 3. Which regions matter most to your clients?
 4. Should the map stay on OpenStreetMap or move to Google Maps? OpenStreetMap needs no account. For Google Maps I would need the following from you: a Google Cloud account with billing, an API key restricted to your website, the expected number of visitors, a cost limit and a decision on data protection. The provider data, filters and pins could stay the same.
