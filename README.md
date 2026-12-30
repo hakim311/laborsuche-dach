@@ -208,8 +208,9 @@ Ein Anbieter:
    - **Code sammelt:** Skripte lesen offizielle Register und die Standortlisten von Labornetzwerken und filtern die Websites nach Stichwörtern.
    - **KI prüft:** Sie beurteilt, ob die Leistung wirklich passt, und nennt die Textstelle, die es belegt.
    - **Ein Mensch entscheidet:** Er gibt das Ergebnis frei, bevor es auf die Karte kommt.
-4. "Fehler melden" auf eine E-Mail-Adresse des Unternehmens umstellen (`REPORT_EMAIL` in `app.js`). Bisher öffnet der Link ein GitHub-Issue, dafür brauchen Kunden ein Konto.
-5. Für den Produktivbetrieb einen Kachel-Anbieter mit Vertrag oder Google Maps nutzen, da die OSM-Server nur für geringe Last gedacht sind. Was Google Maps voraussetzt, steht in [VORGEHEN.md](VORGEHEN.md#6-offene-fragen-an-euch).
+4. Einen Filter "Ich habe keinen medizinischen Grund" ergänzen. Er blendet DEXA-Praxen aus, die einen verlangen, damit Kunden dort nicht umsonst anrufen. Das nötige Feld `indicationRequired` gibt es schon.
+5. "Fehler melden" auf eine E-Mail-Adresse des Unternehmens umstellen (`REPORT_EMAIL` in `app.js`). Bisher öffnet der Link ein GitHub-Issue, dafür brauchen Kunden ein Konto.
+6. Für den Produktivbetrieb einen Kachel-Anbieter mit Vertrag oder Google Maps nutzen, da die OSM-Server nur für geringe Last gedacht sind. Was Google Maps voraussetzt, steht in [VORGEHEN.md](VORGEHEN.md#6-offene-fragen-an-euch).
 
 ## Projektstruktur
 
