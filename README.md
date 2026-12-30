@@ -188,6 +188,7 @@ Ein Anbieter:
 - **Neue Kategorie:** je einen Eintrag in `categories` und `services` ergänzen. Filter, Farbe, Form und Hinweis übernimmt die App ohne Codeänderung.
 - **Neues Feld:** zuerst unter `extensions` ablegen. So sind die Öffnungszeiten gespeichert (`extensions.openingHours`, mit eigener Quelle). Bewährt es sich, kommt es als optionales Feld ins Schema und `schemaVersion` steigt auf 1.1.
 - **Brechende Änderung:** `schemaVersion` 2.0 und ein neuer API-Pfad `/v2`.
+- **Umzug in eine Datenbank:** Die Datei hat eine feste Struktur und eindeutige IDs und lässt sich mit einem kleinen Skript importieren. Liefert eine API dasselbe Format, ändert sich in der App nur die Adresse, von der sie die Daten lädt.
 
 ### API
 
@@ -203,7 +204,10 @@ Ein Anbieter:
 2. Die bekannten Lücken bei Blutlaboren schließen (siehe [Grenzen](#grenzen)):
    - **Gezielt nach Städten suchen:** Graz, Linz, Salzburg und Innsbruck sowie Genf, Lausanne und Lugano. Dort zeigt die Karte noch kein Blutlabor.
    - **In der Landessprache suchen:** in Genf und Lausanne auf Französisch ("prise de sang sans ordonnance"), in Lugano auf Italienisch. Deutsche Suchbegriffe finden diese Labore kaum.
-3. Die Suche mit einem festen Suchplan verbessern: Eine KI arbeitet eine Liste von Städten, Sprachen und Suchbegriffen ab und hält jede Stadt fest, auch ohne Treffer. So fallen Lücken sofort auf. Ein Mensch gibt jeden neuen Anbieter frei, bevor er auf die Karte kommt.
+3. Die Suche in drei Schritten verbessern. Eine feste Liste von Städten und Sprachen zeigt dabei, was noch fehlt.
+   - **Code sammelt:** Skripte lesen offizielle Register und die Standortlisten von Labornetzwerken und filtern die Websites nach Stichwörtern.
+   - **KI prüft:** Sie beurteilt, ob die Leistung wirklich passt, und nennt die Textstelle, die es belegt.
+   - **Ein Mensch entscheidet:** Er gibt das Ergebnis frei, bevor es auf die Karte kommt.
 4. "Fehler melden" auf eine E-Mail-Adresse des Unternehmens umstellen (`REPORT_EMAIL` in `app.js`). Bisher öffnet der Link ein GitHub-Issue, dafür brauchen Kunden ein Konto.
 5. Für den Produktivbetrieb einen Kachel-Anbieter mit Vertrag oder Google Maps nutzen, da die OSM-Server nur für geringe Last gedacht sind. Was Google Maps voraussetzt, steht in [VORGEHEN.md](VORGEHEN.md#6-offene-fragen-an-euch).
 
